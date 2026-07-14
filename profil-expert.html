@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aïcha Diallo — Experte IA & ML | ASFORD Talent Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo-800: oklch(20% 0.07 262);
+      --indigo-700: oklch(22% 0.08 262);
+      --indigo-600: oklch(28% 0.1 262);
+      --indigo-100: oklch(93% 0.03 262);
+      --amber: oklch(78% 0.15 75);
+      --amber-dark: oklch(70% 0.14 75);
+      --amber-100: oklch(93% 0.06 75);
+      --amber-text: oklch(35% 0.13 70);
+      --green: oklch(60% 0.15 155);
+      --green-100: oklch(94% 0.06 155);
+      --green-text: oklch(35% 0.1 155);
+      --text-900: oklch(18% 0.03 262);
+      --text-700: oklch(30% 0.02 262);
+      --text-500: oklch(45% 0.02 262);
+      --text-400: oklch(55% 0.02 262);
+      --border: oklch(93% 0.01 262);
+      --border-dark: oklch(90% 0.01 262);
+      --heading: 'Plus Jakarta Sans', sans-serif;
+      --body: 'Inter', sans-serif;
+    }
+
+    body { font-family: var(--body); color: var(--text-900); background: #fff; line-height: 1; }
+
+    /* ---- NAV ---- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--indigo-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-dot { width: 12px; height: 12px; background: var(--amber); border-radius: 3px; }
+
+    .logo-text { font: 700 17px/1 var(--heading); color: var(--text-900); }
+    .logo-text em { font-style: normal; font-weight: 500; color: var(--text-500); }
+
+    .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+    .nav-links a { font: 500 14px var(--body); color: var(--text-700); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-900); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--heading);
+      transition: filter 0.15s;
+    }
+
+    .btn:hover { filter: brightness(0.93); }
+
+    .btn-indigo { padding: 11px 20px; border-radius: 8px; background: var(--indigo-600); color: #fff; font: 600 14px var(--heading); }
+    .btn-indigo-lg { padding: 15px; border-radius: 9px; background: var(--indigo-600); color: #fff; font: 700 15px var(--heading); text-align: center; display: block; }
+    .btn-outline { padding: 15px; border-radius: 9px; border: 1px solid var(--border-dark); color: var(--indigo-700); font: 600 15px var(--heading); text-align: center; display: block; background: #fff; transition: background 0.15s; }
+    .btn-outline:hover { background: oklch(97% 0.01 262); filter: none; }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-burger span { display: block; height: 2px; width: 22px; background: var(--text-900); border-radius: 1px; }
+
+    /* ---- BREADCRUMB ---- */
+    .breadcrumb {
+      padding: 18px 48px 0;
+      font: 500 13px var(--body);
+      color: var(--text-400);
+    }
+
+    .breadcrumb a { color: var(--text-400); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--text-900); }
+    .breadcrumb strong { color: var(--indigo-700); font-weight: 500; }
+
+    /* ---- PROFILE HEADER ---- */
+    .profile-header {
+      display: flex;
+      gap: 32px;
+      padding: 24px 48px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-photo {
+      width: 132px;
+      height: 132px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      background: repeating-linear-gradient(
+        135deg,
+        var(--indigo-600),
+        var(--indigo-600) 9px,
+        oklch(34% 0.11 262) 9px,
+        oklch(34% 0.11 262) 18px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-photo span {
+      font: 500 10px ui-monospace, Menlo, monospace;
+      color: oklch(85% 0.02 262);
+      background: rgba(0,0,0,.3);
+      padding: 4px 7px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .profile-info { flex: 1; }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .profile-name { font: 800 28px var(--heading); color: var(--text-900); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-asford {
+      background: var(--amber-100);
+    }
+
+    .badge-asford-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--amber-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-asford-dot::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .badge-asford span { font: 700 11.5px var(--heading); color: var(--amber-text); }
+
+    .badge-available { background: var(--green-100); }
+    .badge-available-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .badge-available span { font: 600 11.5px var(--heading); color: var(--green-text); }
+
+    .profile-role {
+      font: 500 16px var(--body);
+      color: var(--text-500);
+      margin-bottom: 14px;
+    }
+
+    .profile-meta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .profile-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .star {
+      width: 14px;
+      height: 14px;
+      background: var(--amber-dark);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    }
+
+    .rating-num { font: 700 14px var(--body); color: var(--text-900); }
+    .rating-reviews { font: 400 13px var(--body); color: var(--text-400); }
+
+    .profile-location, .profile-missions {
+      font: 400 13px var(--body);
+      color: var(--text-400);
+    }
+
+    .skills { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .skill-tag {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--indigo-100);
+      font: 600 12.5px var(--heading);
+      color: var(--indigo-700);
+    }
+
+    /* ---- BODY ---- */
+    .profile-body {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+    }
+
+    .profile-content {
+      padding: 36px 48px;
+      border-right: 1px solid var(--border);
+    }
+
+    .content-section { margin-bottom: 32px; }
+    .content-section:last-child { margin-bottom: 0; }
+
+    .content-h2 { font: 700 18px var(--heading); color: var(--text-900); margin-bottom: 12px; }
+
+    .content-text {
+      font: 400 15px/1.7 var(--body);
+      color: oklch(35% 0.02 262);
+    }
+
+    /* Certifications */
+    .cert-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .cert-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+    }
+
+    .cert-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--indigo-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-star {
+      width: 14px;
+      height: 14px;
+      background: var(--amber);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    }
+
+    .cert-title { font: 700 14px var(--heading); color: var(--text-900); }
+    .cert-date  { font: 400 12.5px var(--body); color: var(--text-400); margin-top: 2px; }
+
+    /* Missions */
+    .mission-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .mission-card {
+      padding: 18px;
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+    }
+
+    .mission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .mission-name { font: 700 15px var(--heading); color: var(--text-900); }
+    .mission-duration { font: 400 12.5px var(--body); color: var(--text-400); }
+
+    .mission-desc {
+      font: 400 14px/1.6 var(--body);
+      color: var(--text-500);
+      margin-bottom: 8px;
+    }
+
+    .mission-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mission-star {
+      width: 12px;
+      height: 12px;
+      background: var(--amber-dark);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    }
+
+    .mission-rating span { font: 600 13px var(--body); color: var(--text-900); }
+
+    /* ---- SIDEBAR ---- */
+    .profile-sidebar { padding: 36px 32px; }
+
+    .sidebar-card {
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-card:last-child { margin-bottom: 0; }
+
+    .price-label { font: 400 13px var(--body); color: var(--text-400); margin-bottom: 4px; }
+
+    .price {
+      font: 800 26px/1 var(--heading);
+      color: var(--text-900);
+      margin-bottom: 18px;
+    }
+
+    .price em { font: 400 13px var(--body); color: var(--text-400); font-style: normal; }
+
+    .sidebar-divider {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font: 400 13px/1.6 var(--body);
+      color: var(--text-400);
+    }
+
+    .sidebar-h3 { font: 700 15px var(--heading); color: var(--text-900); margin-bottom: 14px; }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      font: 400 13.5px var(--body);
+      color: oklch(35% 0.02 262);
+      margin-bottom: 8px;
+    }
+
+    .lang-row:last-child { margin-bottom: 0; }
+    .lang-level { color: var(--text-400); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 960px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+
+      .breadcrumb { padding: 16px 20px 0; }
+      .profile-header { padding: 20px; flex-wrap: wrap; }
+      .profile-photo { width: 96px; height: 96px; }
+      .profile-name { font-size: 22px; }
+
+      .profile-body { grid-template-columns: 1fr; }
+      .profile-content { padding: 28px 20px; border-right: none; border-bottom: 1px solid var(--border); }
+      .profile-sidebar { padding: 28px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .profile-name-row { gap: 8px; }
+      .profile-meta { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><div class="logo-dot"></div></div>
+        <span class="logo-text">ASFORD <em>Talent Hub</em></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#">Parcourir les experts</a></li>
+        <li><a href="#">Comment ça marche</a></li>
+      </ul>
+
+      <a href="#" class="btn btn-indigo">Publier une mission</a>
+
+      <button class="nav-burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a href="#">Experts</a> /
+      <a href="#">Intelligence Artificielle</a> /
+      <strong>Aïcha Diallo</strong>
+    </div>
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-header">
+      <div class="profile-photo">
+        <span>photo<br>profil</span>
+      </div>
+
+      <div class="profile-info">
+        <div class="profile-name-row">
+          <span class="profile-name">Aïcha Diallo</span>
+
+          <div class="badge badge-asford">
+            <div class="badge-asford-dot"></div>
+            <span>Certifié ASFORD Academy</span>
+          </div>
+
+          <div class="badge badge-available">
+            <div class="badge-available-dot"></div>
+            <span>Disponible</span>
+          </div>
+        </div>
+
+        <p class="profile-role">Experte en Intelligence Artificielle &amp; Machine Learning</p>
+
+        <div class="profile-meta">
+          <div class="profile-rating">
+            <div class="star"></div>
+            <span class="rating-num">4,9</span>
+            <span class="rating-reviews">(32 avis)</span>
+          </div>
+          <span class="profile-location">Dakar, Sénégal</span>
+          <span class="profile-missions">18 missions réalisées</span>
+        </div>
+
+        <div class="skills">
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">NLP</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">MLOps</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="profile-body">
+
+      <!-- CONTENT -->
+      <div class="profile-content">
+
+        <div class="content-section">
+          <h2 class="content-h2">À propos</h2>
+          <p class="content-text">
+            Diplômée du programme IA avancée d'ASFORD Academy, Aïcha accompagne depuis 3 ans des entreprises ouest-africaines dans le déploiement de solutions de machine learning — de la preuve de concept à la mise en production. Elle a formé plus de 200 collaborateurs aux fondamentaux de l'IA.
+          </p>
+        </div>
+
+        <div class="content-section">
+          <h2 class="content-h2">Certifications</h2>
+          <div class="cert-list">
+            <div class="cert-card">
+              <div class="cert-icon"><div class="cert-star"></div></div>
+              <div>
+                <div class="cert-title">ASFORD Academy — Expert IA &amp; ML, niveau avancé</div>
+                <div class="cert-date">Délivrée en 2024</div>
+              </div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon"><div class="cert-star"></div></div>
+              <div>
+                <div class="cert-title">Formation MLOps &amp; déploiement cloud</div>
+                <div class="cert-date">Délivrée en 2023</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <h2 class="content-h2">Missions passées</h2>
+          <div class="mission-list">
+
+            <div class="mission-card">
+              <div class="mission-top">
+                <span class="mission-name">Chatbot support client — Sonatel</span>
+                <span class="mission-duration">4 semaines</span>
+              </div>
+              <p class="mission-desc">Conception et déploiement d'un assistant NLP pour le service client, réduction de 30% du temps de réponse.</p>
+              <div class="mission-rating">
+                <div class="mission-star"></div>
+                <span>5,0 — "Livraison rapide et professionnelle"</span>
+              </div>
+            </div>
+
+            <div class="mission-card">
+              <div class="mission-top">
+                <span class="mission-name">Détection de fraude — Ecobank</span>
+                <span class="mission-duration">8 semaines</span>
+              </div>
+              <p class="mission-desc">Modèle de scoring de risque en production, intégré au pipeline de transactions temps réel.</p>
+              <div class="mission-rating">
+                <div class="mission-star"></div>
+                <span>4,8 — "Excellente communication"</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="profile-sidebar">
+
+        <div class="sidebar-card">
+          <div class="price-label">Tarif indicatif</div>
+          <div class="price">
+            À partir de 450 000 FCFA
+            <em>/ mission</em>
+          </div>
+          <a href="#" class="btn btn-indigo-lg">Demander un devis</a>
+          <br>
+          <a href="#" class="btn btn-outline">Envoyer un message</a>
+          <div class="sidebar-divider">Répond généralement en moins de 24h</div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 class="sidebar-h3">Langues</h3>
+          <div class="lang-row">
+            <span>Français</span>
+            <span class="lang-level">Courant</span>
+          </div>
+          <div class="lang-row">
+            <span>Anglais</span>
+            <span class="lang-level">Professionnel</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcourir les experts | ASFORD Talent Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo-800: oklch(20% 0.07 262);
+      --indigo-700: oklch(22% 0.08 262);
+      --indigo-600: oklch(28% 0.1 262);
+      --indigo-500: oklch(35% 0.1 262);
+      --indigo-100: oklch(93% 0.03 262);
+      --amber: oklch(78% 0.15 75);
+      --amber-dark: oklch(70% 0.14 75);
+      --amber-text: oklch(18% 0.05 75);
+      --amber-100: oklch(93% 0.06 75);
+      --green: oklch(60% 0.15 155);
+      --green-100: oklch(94% 0.06 155);
+      --green-text: oklch(35% 0.1 155);
+      --text-900: oklch(18% 0.03 262);
+      --text-700: oklch(30% 0.02 262);
+      --text-500: oklch(45% 0.02 262);
+      --text-400: oklch(55% 0.02 262);
+      --border: oklch(93% 0.01 262);
+      --border-dark: oklch(90% 0.01 262);
+      --bg: oklch(98% 0.008 85);
+      --heading: 'Plus Jakarta Sans', sans-serif;
+      --body: 'Inter', sans-serif;
+    }
+
+    body { font-family: var(--body); color: var(--text-900); background: #fff; line-height: 1; }
+
+    /* ---- NAV ---- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--indigo-600); display: flex; align-items: center; justify-content: center; }
+    .logo-dot { width: 12px; height: 12px; background: var(--amber); border-radius: 3px; }
+    .logo-text { font: 700 17px/1 var(--heading); color: var(--text-900); }
+    .logo-text em { font-style: normal; font-weight: 500; color: var(--text-500); }
+
+    .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+    .nav-links a { font: 500 14px var(--body); color: var(--text-700); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-900); }
+    .nav-links a.active { font-weight: 600; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-login { font: 500 14px var(--body); color: var(--text-700); text-decoration: none; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: none; cursor: pointer; font-family: var(--heading); transition: filter 0.15s; }
+    .btn:hover { filter: brightness(0.93); }
+    .btn-indigo { padding: 11px 20px; border-radius: 8px; background: var(--indigo-600); color: #fff; font: 600 14px var(--heading); }
+
+    .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-burger span { display: block; height: 2px; width: 22px; background: var(--text-900); border-radius: 1px; }
+
+    /* ---- PAGE HEADER ---- */
+    .page-header {
+      padding: 48px 48px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header h1 {
+      font: 800 32px/1.2 var(--heading);
+      color: var(--text-900);
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      font: 400 15px/1.6 var(--body);
+      color: var(--text-500);
+    }
+
+    /* ---- FILTERS ---- */
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 16px;
+      border: 1px solid var(--border-dark);
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    .search-icon { color: var(--text-400); flex-shrink: 0; }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      font: 400 14px var(--body);
+      color: var(--text-900);
+      background: transparent;
+      width: 100%;
+    }
+
+    .search-box input::placeholder { color: var(--text-400); }
+
+    .filter-select {
+      padding: 11px 16px;
+      border: 1px solid var(--border-dark);
+      border-radius: 9px;
+      background: #fff;
+      font: 500 13.5px var(--body);
+      color: var(--text-700);
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666880' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
+    }
+
+    .filter-results {
+      font: 500 13.5px var(--body);
+      color: var(--text-500);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* ---- GRID ---- */
+    .content-area {
+      padding: 36px 48px 56px;
+    }
+
+    .experts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* ---- EXPERT CARD ---- */
+    .expert-card {
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .expert-card:hover {
+      box-shadow: 0 6px 20px rgba(16,20,50,.09);
+      border-color: oklch(80% 0.02 262);
+    }
+
+    .card-top { display: flex; align-items: flex-start; gap: 14px; }
+
+    .card-photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: repeating-linear-gradient(
+        135deg,
+        var(--indigo-600),
+        var(--indigo-600) 6px,
+        oklch(34% 0.11 262) 6px,
+        oklch(34% 0.11 262) 12px
+      );
+    }
+
+    .card-photo.amber { background: repeating-linear-gradient(135deg, var(--amber), var(--amber) 6px, oklch(72% 0.14 75) 6px, oklch(72% 0.14 75) 12px); }
+    .card-photo.teal  { background: repeating-linear-gradient(135deg, oklch(40% 0.1 195), oklch(40% 0.1 195) 6px, oklch(45% 0.1 195) 6px, oklch(45% 0.1 195) 12px); }
+    .card-photo.rose  { background: repeating-linear-gradient(135deg, oklch(45% 0.12 20), oklch(45% 0.12 20) 6px, oklch(50% 0.12 20) 6px, oklch(50% 0.12 20) 12px); }
+    .card-photo.sage  { background: repeating-linear-gradient(135deg, oklch(45% 0.1 145), oklch(45% 0.1 145) 6px, oklch(50% 0.1 145) 6px, oklch(50% 0.1 145) 12px); }
+    .card-photo.violet { background: repeating-linear-gradient(135deg, oklch(40% 0.12 310), oklch(40% 0.12 310) 6px, oklch(45% 0.12 310) 6px, oklch(45% 0.12 310) 12px); }
+
+    .card-info { flex: 1; min-width: 0; }
+
+    .card-name {
+      font: 700 15px/1.2 var(--heading);
+      color: var(--text-900);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-role { font: 400 13px var(--body); color: var(--text-500); margin-bottom: 6px; }
+
+    .card-meta { display: flex; align-items: center; gap: 10px; }
+
+    .card-rating { display: flex; align-items: center; gap: 4px; }
+
+    .star-sm {
+      width: 11px;
+      height: 11px;
+      background: var(--amber-dark);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+      flex-shrink: 0;
+    }
+
+    .card-rating span { font: 600 12.5px var(--body); color: var(--text-900); }
+    .card-rating em { font: 400 11.5px var(--body); color: var(--text-400); font-style: normal; }
+
+    .dot-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--text-400); flex-shrink: 0; }
+
+    .card-location { font: 400 12.5px var(--body); color: var(--text-400); }
+
+    .badge-avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--green-100);
+      align-self: flex-start;
+    }
+
+    .badge-avail-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .badge-avail span { font: 600 11px var(--heading); color: var(--green-text); }
+
+    .card-skills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .skill-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--indigo-100);
+      font: 600 11.5px var(--heading);
+      color: var(--indigo-500);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-price { font: 400 13px var(--body); color: var(--text-500); }
+    .card-price strong { font: 700 14px var(--heading); color: var(--text-900); }
+
+    .card-cta {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: var(--indigo-600);
+      color: #fff;
+      font: 600 13px var(--heading);
+      text-decoration: none;
+      transition: filter 0.15s;
+    }
+
+    .card-cta:hover { filter: brightness(0.9); }
+
+    /* ---- PAGINATION ---- */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding-top: 36px;
+    }
+
+    .page-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      font: 500 14px var(--body);
+      color: var(--text-700);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .page-btn:hover { background: var(--bg); }
+    .page-btn.active { background: var(--indigo-600); color: #fff; border-color: var(--indigo-600); font-weight: 600; }
+
+    /* ---- FOOTER ---- */
+    footer { padding: 28px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .footer-brand { font: 600 14px var(--heading); color: var(--text-900); }
+    .footer-copy { font: 400 13px var(--body); color: var(--text-400); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 960px) {
+      nav { padding: 16px 20px; }
+      .nav-links, .nav-actions { display: none; }
+      .nav-burger { display: flex; }
+
+      .page-header { padding: 32px 20px 28px; }
+      .page-header h1 { font-size: 26px; }
+
+      .filters { padding: 16px 20px; }
+      .filter-results { width: 100%; order: -1; }
+
+      .content-area { padding: 24px 20px 40px; }
+      .experts-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+      footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 560px) {
+      .experts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><div class="logo-dot"></div></div>
+        <span class="logo-text">ASFORD <em>Talent Hub</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="parcourir-experts.html" class="active">Parcourir les experts</a></li>
+        <li><a href="comment-ca-marche.html">Comment ça marche</a></li>
+        <li><a href="devenir-expert.html">Devenir expert</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="nav-login">Se connecter</a>
+        <a href="publier-mission.html" class="btn btn-indigo">Publier une mission</a>
+      </div>
+      <button class="nav-burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="page-header">
+      <h1>Parcourir les experts</h1>
+      <p>537 experts certifiés ASFORD Academy disponibles pour votre prochaine mission.</p>
+    </div>
+
+    <div class="filters">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input type="text" placeholder="Rechercher un expert, une compétence…">
+      </div>
+
+      <select class="filter-select">
+        <option value="">Toutes les spécialités</option>
+        <option>Intelligence Artificielle</option>
+        <option>IoT & Systèmes embarqués</option>
+        <option>Réseaux & Cybersécurité</option>
+        <option>Formation & Coaching</option>
+        <option>Développement logiciel</option>
+        <option>Data & Cloud</option>
+      </select>
+
+      <select class="filter-select">
+        <option value="">Disponibilité</option>
+        <option>Disponible maintenant</option>
+        <option>Disponible sous 2 semaines</option>
+        <option>Disponible sous 1 mois</option>
+      </select>
+
+      <select class="filter-select">
+        <option value="">Note minimale</option>
+        <option>4,5 et plus</option>
+        <option>4,0 et plus</option>
+        <option>Toutes les notes</option>
+      </select>
+
+      <select class="filter-select">
+        <option value="">Budget</option>
+        <option>Moins de 300 000 FCFA</option>
+        <option>300 000 – 600 000 FCFA</option>
+        <option>600 000 FCFA et plus</option>
+      </select>
+
+      <span class="filter-results">537 résultats</span>
+    </div>
+
+    <div class="content-area">
+      <div class="experts-grid">
+
+        <!-- Expert 1 -->
+        <div class="expert-card">
+          <div class="card-top">
+            <div class="card-photo"></div>
+            <div class="card-info">
+              <div class="card-name">Aïcha Diallo</div>
+              <div class="card-role">Experte IA & Machine Learning</div>
+              <div class="card-meta">
+                <div class="card-rating">
+                  <div class="star-sm"></div>
+                  <span>4,9</span>
+                  <em>(32)</em>
+                </div>
+                <div class="dot-sep"></div>
+                <span class="card-location">Dakar, SN</span>
+              </div>
+            </div>
+            <div class="badge-avail"><div class="badge-avail-dot"></div><span>Disponible</span></div>
+          </div>
+          <div class="card-skills">
+            <span class="skill-pill">Machine Learning</span>
+            <span class="skill-pill">NLP</span>
+            <span class="skill-pill">Python</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">À partir de <strong>450 000 FCFA</strong></div>
+            <a href="profil-expert.html" class="card-cta">Voir le profil</a>
+          </div>
+        </div>
+
+        <!-- Expert 2 -->
+        <div class="expert-card">
+          <div class="card-top">
+            <div class="card-photo amber"></div>
+            <div class="card-info">
+              <div class="card-name">Kofi Mensah</div>
+              <div class="card-role">Expert IoT & Systèmes embarqués</div>
+              <div class="card-meta">
+                <div class="card-rating">
+                  <div class="star-sm"></div>
+                  <span>4,8</span>
+                  <em>(27)</em>
+                </div>
+                <div class="dot-sep"></div>
+                <span class="card-location">Accra, GH</span>
+              </div>
+            </div>
+            <div class="badge-avail"><div class="badge-avail-dot"></div><span>Disponible</span></div>
+          </div>
+          <div class="card-skills">
+            <span class="skill-pill">Arduino</span>
+            <span class="skill-pill">Raspberry Pi</span>
+            <span class="skill-pill">MQTT</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">À partir de <strong>320 000 FCFA</strong></div>
+            <a href="profil-expert.html" class="card-cta">Voir le profil</a>
+          </div>
+        </div>
+
+        <!-- Expert 3 -->
+        <div class="expert-card">
+          <div class="card-top">
+            <div class="card-photo teal"></div>
+            <div class="card-info">
+              <div class="card-name">Fatou Sow</div>
+              <div class="card-role">Experte Réseaux & Cybersécurité</div>
+              <div class="card-meta">
+                <div class="card-rating">
+                  <div class="star-sm"></div>
+                  <span>4,7</span>
+                  <em>(19)</em>
+                </div>
+                <div class="dot-sep"></div>
+                <span class="card-location">Abidjan, CI</span>
+              </div>
+            </div>
+            <div class="badge-avail"><div class="badge-avail-dot"></div><span>Disponible</span></div>
+          </div>
+          <div class="card-skills">
+            <span class="skill-pill">Cisco</span>
+            <span class="skill-pill">Pentest</span>
+            <span class="skill-pill">SIEM</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">À partir de <strong>380 000 FCFA</strong></div>
+            <a href="profil-expert.html" class="card-cta">Voir le profil</a>
+          </div>
+        </div>
+
+        <!-- Expert 4 -->
+        <div class="expert-card">
+          <div class="card-top">
+            <div class="card-photo rose"></div>
+            <div class="card-info">
+              <div class="card-name">Moussa Traoré</div>
+              <div class="card-role">Expert Développement logiciel</div>
+              <div class="card-meta">
+                <div class="card-rating">
+                  <div class="star-sm"></div>
+                  <span>4,9</span>
+                  <em>(44)</em>
+                </div>
+                <div class="dot-sep"></div>
+                <span class="card-location">Lomé, TG</span>
+              </div>
+            </div>
+            <div class="badge-avail"><div class="badge-avail-dot"></div><span>Disponible</span></div>
+          </div>
+          <div class="card-skills">
+            <span class="skill-pill">React</span>
+            <span class="skill-pill">Node.js</span>
+            <span class="skill-pill">PostgreSQL</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">À partir de <strong>290 000 FCFA</strong></div>
+            <a href="profil-expert.html" class="card-cta">Voir le profil</a>
+          </div>
+        </div>
+
+        <!-- Expert 5 -->
+        <div class="expert-card">
+          <div class="card-top">
+            <div class="card-photo sage"></div>
+            <div class="card-info">
+              <div class="card-name">Amina Coulibaly</div>
+              <div class="card-role">Experte Formation & Coaching IA</div>
+              <div class="card-meta">
+                <div class="card-rating">
+                  <div class="star-sm"></div>
+                  <span>5,0</span>
+                  <em>(38)</em>
+                </div>
+                <div class="dot-sep"></div>
+                <span class="card-location">Bamako, ML</span>
+              </div>
+            </div>
+            <div class="badge-avail"><div class="badge-avail-dot"></div><span>Disponible</span></div>
+          </div>
+          <div class="card-skills">
+            <span class="skill-pill">Pédagogie IA</span>
+            <span class="skill-pill">LLM</span>
+            <span class="skill-pill">Prompt Engineering</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">À partir de <strong>250 000 FCFA</strong></div>
+            <a href="profil-expert.html" class="card-cta">Voir le profil</a>
+          </div>
+        </div>
+
+        <!-- Expert 6 -->
+        <div class="expert-card">
+          <div class="card-top">
+            <div class="card-photo violet"></div>
+            <div class="card-info">
+              <div class="card-name">Yves Koffi</div>
+              <div class="card-role">Expert Data & Cloud</div>
+              <div class="card-meta">
+                <div class="card-rating">
+                  <div class="star-sm"></div>
+                  <span>4,6</span>
+                  <em>(22)</em>
+                </div>
+                <div class="dot-sep"></div>
+                <span class="card-location">Cotonou, BJ</span>
+              </div>
+            </div>
+            <div class="badge-avail"><div class="badge-avail-dot"></div><span>Disponible</span></div>
+          </div>
+          <div class="card-skills">
+            <span class="skill-pill">AWS</span>
+            <span class="skill-pill">BigQuery</span>
+            <span class="skill-pill">Spark</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">À partir de <strong>410 000 FCFA</strong></div>
+            <a href="profil-expert.html" class="card-cta">Voir le profil</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pagination">
+        <a href="#" class="page-btn active">1</a>
+        <a href="#" class="page-btn">2</a>
+        <a href="#" class="page-btn">3</a>
+        <span class="page-btn" style="border:none;background:none;cursor:default;color:var(--text-400)">…</span>
+        <a href="#" class="page-btn">24</a>
+        <a href="#" class="page-btn" style="width:auto;padding:0 14px;">Suivant →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="footer-brand">ASFORD Talent Hub</span>
+    <span class="footer-copy">© 2026 ASFORD Academy — Bridging African tech talent with the companies that need them.</span>
+  </footer>
+
+</body>
+</html>

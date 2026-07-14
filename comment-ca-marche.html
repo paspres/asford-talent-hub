@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment ça marche | ASFORD Talent Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo-800: oklch(20% 0.07 262);
+      --indigo-700: oklch(22% 0.08 262);
+      --indigo-600: oklch(28% 0.1 262);
+      --indigo-500: oklch(35% 0.1 262);
+      --indigo-100: oklch(93% 0.03 262);
+      --amber: oklch(78% 0.15 75);
+      --amber-dark: oklch(70% 0.14 75);
+      --amber-text: oklch(18% 0.05 75);
+      --text-900: oklch(18% 0.03 262);
+      --text-700: oklch(30% 0.02 262);
+      --text-500: oklch(45% 0.02 262);
+      --text-400: oklch(55% 0.02 262);
+      --border: oklch(93% 0.01 262);
+      --border-dark: oklch(90% 0.01 262);
+      --bg: oklch(98% 0.008 85);
+      --heading: 'Plus Jakarta Sans', sans-serif;
+      --body: 'Inter', sans-serif;
+    }
+
+    body { font-family: var(--body); color: var(--text-900); background: #fff; line-height: 1; }
+
+    /* ---- NAV ---- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--indigo-600); display: flex; align-items: center; justify-content: center; }
+    .logo-dot { width: 12px; height: 12px; background: var(--amber); border-radius: 3px; }
+    .logo-text { font: 700 17px/1 var(--heading); color: var(--text-900); }
+    .logo-text em { font-style: normal; font-weight: 500; color: var(--text-500); }
+
+    .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+    .nav-links a { font: 500 14px var(--body); color: var(--text-700); text-decoration: none; transition: color 0.15s; }
+    .nav-links a.active { color: var(--text-900); font-weight: 600; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-login { font: 500 14px var(--body); color: var(--text-700); text-decoration: none; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: none; cursor: pointer; font-family: var(--heading); transition: filter 0.15s; }
+    .btn:hover { filter: brightness(0.93); }
+    .btn-indigo    { padding: 11px 20px; border-radius: 8px; background: var(--indigo-600); color: #fff; font: 600 14px var(--heading); }
+    .btn-indigo-lg { padding: 15px 28px; border-radius: 9px; background: var(--indigo-600); color: #fff; font: 700 15px var(--heading); }
+    .btn-amber-lg  { padding: 15px 28px; border-radius: 9px; background: var(--amber); color: var(--amber-text); font: 700 15px var(--heading); }
+
+    .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-burger span { display: block; height: 2px; width: 22px; background: var(--text-900); border-radius: 1px; }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: var(--indigo-800);
+      padding: 72px 48px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 1px solid oklch(35% 0.1 262);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 24px;
+      background: oklch(70% 0.15 70);
+      opacity: 0.12;
+      transform: rotate(20deg);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font: 600 12px var(--body);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--amber);
+      padding: 7px 14px;
+      border: 1px solid oklch(40% 0.1 262);
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font: 800 40px/1.15 var(--heading);
+      color: #fff;
+      max-width: 600px;
+      margin: 0 auto 16px;
+    }
+
+    .hero p {
+      font: 400 16px/1.6 var(--body);
+      color: oklch(78% 0.02 262);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ---- TABS ---- */
+    .tabs-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 40px 48px 0;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 5px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 12px 28px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      font: 600 14px var(--heading);
+      color: var(--text-500);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--text-900);
+      box-shadow: 0 1px 4px rgba(16,20,50,.08);
+    }
+
+    /* ---- STEPS ---- */
+    .steps-section {
+      padding: 48px 48px 64px;
+    }
+
+    .steps-panel { display: none; }
+    .steps-panel.active { display: block; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(16.66% + 28px);
+      right: calc(16.66% + 28px);
+      height: 1px;
+      background: var(--border-dark);
+      pointer-events: none;
+    }
+
+    .step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 800 20px var(--heading);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num.indigo { background: var(--indigo-600); color: #fff; }
+    .step-num.amber  { background: var(--amber); color: var(--amber-text); }
+
+    .step h3 {
+      font: 700 17px var(--heading);
+      color: var(--text-900);
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      font: 400 14px/1.65 var(--body);
+      color: var(--text-500);
+      max-width: 260px;
+    }
+
+    /* ---- DETAILS ---- */
+    .details-section {
+      padding: 0 48px 64px;
+    }
+
+    .details-panel { display: none; }
+    .details-panel.active { display: block; }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .detail-card {
+      padding: 24px;
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .detail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-icon.indigo { background: var(--indigo-100); }
+    .detail-icon.amber  { background: oklch(93% 0.06 75); }
+
+    .detail-icon svg { width: 20px; height: 20px; }
+
+    .detail-card h4 {
+      font: 700 15px var(--heading);
+      color: var(--text-900);
+      margin-bottom: 6px;
+    }
+
+    .detail-card p {
+      font: 400 13.5px/1.6 var(--body);
+      color: var(--text-500);
+    }
+
+    /* ---- FAQ ---- */
+    .faq-section {
+      padding: 0 48px 64px;
+    }
+
+    .faq-title {
+      font: 700 26px var(--heading);
+      color: var(--text-900);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 720px; margin: 0 auto; }
+
+    .faq-item {
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      font: 600 15px var(--heading);
+      color: var(--text-900);
+      cursor: pointer;
+      gap: 12px;
+    }
+
+    .faq-arrow {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font: 400 14px/1.65 var(--body);
+      color: var(--text-500);
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    /* ---- CTA SECTION ---- */
+    .cta-section {
+      margin: 0 48px 64px;
+      background: var(--indigo-800);
+      border-radius: 20px;
+      padding: 56px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 1px solid oklch(35% 0.1 262);
+      pointer-events: none;
+    }
+
+    .cta-block { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+
+    .cta-block h3 { font: 700 22px var(--heading); color: #fff; }
+
+    .cta-block p { font: 400 14px/1.65 var(--body); color: oklch(78% 0.02 262); }
+
+    .cta-divider {
+      width: 1px;
+      background: oklch(35% 0.1 262);
+      margin: 0 8px;
+    }
+
+    /* ---- FOOTER ---- */
+    footer { padding: 28px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .footer-brand { font: 600 14px var(--heading); color: var(--text-900); }
+    .footer-copy { font: 400 13px var(--body); color: var(--text-400); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      nav { padding: 16px 20px; }
+      .nav-links, .nav-actions { display: none; }
+      .nav-burger { display: flex; }
+
+      .hero { padding: 48px 24px 44px; }
+      .hero h1 { font-size: 28px; }
+
+      .tabs-wrapper { padding: 32px 20px 0; }
+
+      .steps-section, .details-section, .faq-section { padding-left: 20px; padding-right: 20px; }
+
+      .steps-grid { grid-template-columns: 1fr; gap: 24px; }
+      .steps-grid::before { display: none; }
+
+      .details-grid { grid-template-columns: 1fr; gap: 14px; }
+
+      .cta-section { margin: 0 20px 40px; padding: 36px 24px; grid-template-columns: 1fr; }
+      .cta-divider { width: 100%; height: 1px; margin: 8px 0; }
+
+      footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><div class="logo-dot"></div></div>
+        <span class="logo-text">ASFORD <em>Talent Hub</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="parcourir-experts.html">Parcourir les experts</a></li>
+        <li><a href="comment-ca-marche.html" class="active">Comment ça marche</a></li>
+        <li><a href="devenir-expert.html">Devenir expert</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="nav-login">Se connecter</a>
+        <a href="publier-mission.html" class="btn btn-indigo">Publier une mission</a>
+      </div>
+      <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">Simple, rapide, efficace</div>
+      <h1>Comment fonctionne ASFORD Talent Hub ?</h1>
+      <p>En 3 étapes, connectez vos besoins aux meilleurs experts tech certifiés d'Afrique de l'Ouest.</p>
+    </section>
+
+    <!-- TABS -->
+    <div class="tabs-wrapper">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('entreprise', this)">Je suis une entreprise</button>
+        <button class="tab-btn" onclick="switchTab('talent', this)">Je suis un talent</button>
+      </div>
+    </div>
+
+    <!-- STEPS -->
+    <section class="steps-section">
+
+      <div class="steps-panel active" id="panel-entreprise">
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-num indigo">1</div>
+            <h3>Publiez votre mission</h3>
+            <p>Décrivez votre besoin, votre secteur, votre budget et vos délais. Cela prend moins de 10 minutes.</p>
+          </div>
+          <div class="step">
+            <div class="step-num indigo">2</div>
+            <h3>Recevez des candidatures</h3>
+            <p>Sous 48h, des experts certifiés ASFORD Academy postulent. Consultez leurs profils et missions passées.</p>
+          </div>
+          <div class="step">
+            <div class="step-num indigo">3</div>
+            <h3>Choisissez et démarrez</h3>
+            <p>Sélectionnez votre expert, définissez les modalités et lancez la mission. Paiement sécurisé à la livraison.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps-panel" id="panel-talent">
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-num amber">1</div>
+            <h3>Créez votre profil</h3>
+            <p>Renseignez vos compétences, vos certifications ASFORD Academy, votre disponibilité et vos tarifs.</p>
+          </div>
+          <div class="step">
+            <div class="step-num amber">2</div>
+            <h3>Postulez aux missions</h3>
+            <p>Parcourez les missions publiées par les entreprises et postulez en un clic aux offres qui vous correspondent.</p>
+          </div>
+          <div class="step">
+            <div class="step-num amber">3</div>
+            <h3>Réalisez et construisez votre réputation</h3>
+            <p>Livrez votre mission, recevez une évaluation et construisez un portfolio qui attire de nouvelles opportunités.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- DETAILS -->
+    <section class="details-section">
+
+      <div class="details-panel active" id="details-entreprise">
+        <div class="details-grid">
+
+          <div class="detail-card">
+            <div class="detail-icon indigo">
+              <svg viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="8" stroke="oklch(28% 0.1 262)" stroke-width="1.8"/>
+                <path d="M10 6v4l2.5 2.5" stroke="oklch(28% 0.1 262)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Réponse en 48h</h4>
+              <p>Dès que votre mission est publiée, nos experts reçoivent une notification et peuvent postuler immédiatement.</p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon indigo">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M17 8c0 5-7 9-7 9S3 13 3 8a7 7 0 0114 0z" stroke="oklch(28% 0.1 262)" stroke-width="1.8"/>
+                <circle cx="10" cy="8" r="2.5" stroke="oklch(28% 0.1 262)" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Experts présélectionnés</h4>
+              <p>Seuls les diplômés et experts certifiés par ASFORD Academy peuvent proposer leurs services sur la plateforme.</p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon indigo">
+              <svg viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="5" width="16" height="12" rx="2" stroke="oklch(28% 0.1 262)" stroke-width="1.8"/>
+                <path d="M6 5V4a4 4 0 018 0v1" stroke="oklch(28% 0.1 262)" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Paiement sécurisé</h4>
+              <p>Le paiement est libéré uniquement à la validation de la livraison. Votre budget est protégé de bout en bout.</p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon indigo">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M10 2l2.3 4.7L17 7.6l-3.5 3.4.8 4.8L10 13.5l-4.3 2.3.8-4.8L3 7.6l4.7-.9L10 2z" stroke="oklch(28% 0.1 262)" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Évaluations vérifiées</h4>
+              <p>Chaque avis est lié à une mission réelle. Vous savez exactement ce que vous obtenez avant de choisir un expert.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="details-panel" id="details-talent">
+        <div class="details-grid">
+
+          <div class="detail-card">
+            <div class="detail-icon amber">
+              <svg viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="7" r="4" stroke="oklch(45% 0.13 70)" stroke-width="1.8"/>
+                <path d="M3 18c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="oklch(45% 0.13 70)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Profil mis en avant</h4>
+              <p>Votre badge ASFORD Academy et vos certifications vous distinguent automatiquement des autres profils sur la plateforme.</p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon amber">
+              <svg viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="3" width="16" height="14" rx="2" stroke="oklch(45% 0.13 70)" stroke-width="1.8"/>
+                <path d="M6 8h8M6 12h5" stroke="oklch(45% 0.13 70)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Missions ciblées</h4>
+              <p>Recevez des alertes uniquement pour les missions qui correspondent à vos compétences et à votre disponibilité.</p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon amber">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M10 2l2.3 4.7L17 7.6l-3.5 3.4.8 4.8L10 13.5l-4.3 2.3.8-4.8L3 7.6l4.7-.9L10 2z" stroke="oklch(45% 0.13 70)" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Réputation qui s'accumule</h4>
+              <p>Chaque mission réussie enrichit votre profil. Votre note et vos avis attirent automatiquement de nouvelles opportunités.</p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon amber">
+              <svg viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="5" width="16" height="12" rx="2" stroke="oklch(45% 0.13 70)" stroke-width="1.8"/>
+                <path d="M6 5V4a4 4 0 018 0v1" stroke="oklch(45% 0.13 70)" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Rémunération protégée</h4>
+              <p>Le paiement est sécurisé dès le démarrage de la mission. Vous êtes payé à la livraison, sans risque d'impayé.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <h2 class="faq-title">Questions fréquentes</h2>
+      <div class="faq-list">
+
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Qui peut s'inscrire comme expert ?
+            <div class="faq-arrow">
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="faq-a">
+            La plateforme est réservée aux diplômés et experts certifiés par ASFORD Academy. Si vous êtes diplômé d'un autre établissement, vous pouvez contacter ASFORD Academy pour faire évaluer votre niveau.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Comment sont fixés les tarifs ?
+            <div class="faq-arrow">
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="faq-a">
+            Chaque expert fixe librement ses tarifs indicatifs. Le budget final est négocié directement entre l'entreprise et l'expert avant le démarrage de la mission.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Les missions peuvent-elles se dérouler à distance ?
+            <div class="faq-arrow">
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="faq-a">
+            Oui, la majorité des missions peuvent se dérouler entièrement à distance. L'entreprise indique ses préférences (remote, présentiel ou hybride) lors de la publication.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Que se passe-t-il en cas de litige ?
+            <div class="faq-arrow">
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="faq-a">
+            Notre équipe de médiation intervient dans les 48h pour trouver une résolution amiable. Le paiement sécurisé garantit que les fonds ne sont libérés qu'une fois la livraison validée.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-block">
+        <h3>Vous avez un projet IA ?</h3>
+        <p>Publiez votre mission en 10 minutes et recevez des candidatures d'experts certifiés sous 48h.</p>
+        <a href="publier-mission.html" class="btn btn-amber-lg">Publier une mission →</a>
+      </div>
+      <div class="cta-divider"></div>
+      <div class="cta-block">
+        <h3>Vous êtes expert certifié ?</h3>
+        <p>Rejoignez la communauté ASFORD Talent Hub et accédez à des missions en Afrique de l'Ouest et au-delà.</p>
+        <a href="devenir-expert.html" class="btn btn-indigo-lg">Créer mon profil →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="footer-brand">ASFORD Talent Hub</span>
+    <span class="footer-copy">© 2026 ASFORD Academy — Bridging African tech talent with the companies that need them.</span>
+  </footer>
+
+  <script>
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.steps-panel, .details-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+      document.getElementById('details-' + tab).classList.add('active');
+    }
+
+    function toggleFaq(el) {
+      el.closest('.faq-item').classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devenir expert | ASFORD Talent Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo-800: oklch(20% 0.07 262);
+      --indigo-700: oklch(22% 0.08 262);
+      --indigo-600: oklch(28% 0.1 262);
+      --indigo-500: oklch(35% 0.1 262);
+      --indigo-100: oklch(93% 0.03 262);
+      --amber: oklch(78% 0.15 75);
+      --amber-dark: oklch(70% 0.14 75);
+      --amber-text: oklch(18% 0.05 75);
+      --amber-100: oklch(93% 0.06 75);
+      --green: oklch(60% 0.15 155);
+      --green-100: oklch(94% 0.06 155);
+      --green-text: oklch(35% 0.1 155);
+      --text-900: oklch(18% 0.03 262);
+      --text-700: oklch(30% 0.02 262);
+      --text-500: oklch(45% 0.02 262);
+      --text-400: oklch(55% 0.02 262);
+      --border: oklch(93% 0.01 262);
+      --border-dark: oklch(90% 0.01 262);
+      --bg: oklch(98% 0.008 85);
+      --heading: 'Plus Jakarta Sans', sans-serif;
+      --body: 'Inter', sans-serif;
+    }
+
+    body { font-family: var(--body); color: var(--text-900); background: #fff; line-height: 1; }
+
+    /* ---- NAV ---- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--indigo-600); display: flex; align-items: center; justify-content: center; }
+    .logo-dot { width: 12px; height: 12px; background: var(--amber); border-radius: 3px; }
+    .logo-text { font: 700 17px/1 var(--heading); color: var(--text-900); }
+    .logo-text em { font-style: normal; font-weight: 500; color: var(--text-500); }
+
+    .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+    .nav-links a { font: 500 14px var(--body); color: var(--text-700); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-900); }
+    .nav-links a.active { font-weight: 600; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-login { font: 500 14px var(--body); color: var(--text-700); text-decoration: none; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; border: none; cursor: pointer; font-family: var(--heading); transition: filter 0.15s; }
+    .btn:hover { filter: brightness(0.93); }
+    .btn-indigo { padding: 11px 20px; border-radius: 8px; background: var(--indigo-600); color: #fff; font: 600 14px var(--heading); }
+    .btn-amber { padding: 14px 28px; border-radius: 9px; background: var(--amber); color: var(--amber-text); font: 700 15px var(--heading); }
+    .btn-outline { padding: 13px 24px; border-radius: 9px; border: 1.5px solid var(--border-dark); background: #fff; color: var(--text-700); font: 600 14px var(--heading); }
+    .btn-lg { padding: 16px 36px; font-size: 16px; border-radius: 10px; }
+
+    .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-burger span { display: block; height: 2px; width: 22px; background: var(--text-900); border-radius: 1px; }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: var(--amber);
+      padding: 72px 48px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber-text);
+      color: var(--amber);
+      font: 600 12px var(--heading);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font: 800 46px/1.15 var(--heading);
+      color: var(--amber-text);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font: 400 17px/1.65 var(--body);
+      color: oklch(30% 0.06 75);
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .hero-deco {
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 1px solid oklch(70% 0.14 75);
+      opacity: 0.5;
+    }
+
+    .hero-deco-2 {
+      position: absolute;
+      right: 80px;
+      bottom: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 1px solid oklch(70% 0.14 75);
+      opacity: 0.35;
+    }
+
+    /* ---- STATS ---- */
+    .stats-strip {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-value { font: 800 28px/1 var(--heading); color: var(--text-900); margin-bottom: 6px; }
+    .stat-value span { color: var(--amber-dark); }
+    .stat-label { font: 400 13px/1.4 var(--body); color: var(--text-500); }
+
+    /* ---- AVANTAGES ---- */
+    .section { padding: 64px 48px; }
+    .section-alt { background: var(--bg); }
+
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-label {
+      display: inline-block;
+      font: 600 12px var(--heading);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+      margin-bottom: 14px;
+    }
+    .section-header h2 { font: 800 32px/1.25 var(--heading); color: var(--text-900); margin-bottom: 12px; }
+    .section-header p { font: 400 16px/1.65 var(--body); color: var(--text-500); max-width: 560px; margin: 0 auto; }
+
+    .avantages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .avantage-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 28px;
+    }
+
+    .avantage-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--amber-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .avantage-card h3 { font: 700 16px/1.3 var(--heading); color: var(--text-900); margin-bottom: 10px; }
+    .avantage-card p { font: 400 14px/1.6 var(--body); color: var(--text-500); }
+
+    /* ---- ÉTAPES INSCRIPTION ---- */
+    .steps { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+
+    .step-item {
+      display: flex;
+      gap: 28px;
+      position: relative;
+    }
+
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 48px;
+      bottom: -8px;
+      width: 2px;
+      background: var(--border-dark);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: var(--amber-text);
+      font: 700 16px var(--heading);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-content { padding-bottom: 40px; }
+    .step-content h3 { font: 700 17px/1.3 var(--heading); color: var(--text-900); margin-bottom: 8px; margin-top: 8px; }
+    .step-content p { font: 400 14px/1.65 var(--body); color: var(--text-500); }
+
+    /* ---- CRITÈRES ---- */
+    .criteres-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .critere-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .critere-check {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--green-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .critere-item h4 { font: 600 14px/1.3 var(--heading); color: var(--text-900); margin-bottom: 4px; }
+    .critere-item p { font: 400 13px/1.55 var(--body); color: var(--text-500); }
+
+    /* ---- FORMULAIRE ---- */
+    .form-section {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .form-card h3 {
+      font: 700 22px/1.25 var(--heading);
+      color: var(--text-900);
+      margin-bottom: 8px;
+    }
+
+    .form-card .form-intro {
+      font: 400 14px/1.6 var(--body);
+      color: var(--text-500);
+      margin-bottom: 32px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    label { display: block; font: 500 13px var(--heading); color: var(--text-700); margin-bottom: 7px; }
+    label span { color: oklch(55% 0.15 20); }
+
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-dark);
+      border-radius: 9px;
+      font: 400 14px var(--body);
+      color: var(--text-900);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+      appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--indigo-500);
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--text-400); }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666880' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+
+    .specialites-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill-check { display: none; }
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border: 1.5px solid var(--border-dark);
+      border-radius: 100px;
+      font: 500 13px var(--body);
+      color: var(--text-700);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+      user-select: none;
+    }
+    .pill-check:checked + .pill-label {
+      border-color: var(--amber);
+      background: var(--amber-100);
+      color: var(--amber-text);
+    }
+
+    .form-submit { margin-top: 32px; text-align: center; }
+    .form-submit .btn-amber { width: 100%; justify-content: center; }
+
+    .form-legal {
+      text-align: center;
+      font: 400 12px var(--body);
+      color: var(--text-400);
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* ---- CTA FINAL ---- */
+    .cta-bottom {
+      text-align: center;
+      padding: 64px 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-bottom h2 { font: 800 28px/1.25 var(--heading); color: var(--text-900); margin-bottom: 10px; }
+    .cta-bottom p { font: 400 15px/1.6 var(--body); color: var(--text-500); margin-bottom: 28px; }
+
+    /* ---- FOOTER ---- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font: 400 13px var(--body); color: var(--text-400); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font: 400 13px var(--body); color: var(--text-400); text-decoration: none; }
+    .footer-links a:hover { color: var(--text-700); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links, .nav-login { display: none; }
+      .nav-burger { display: flex; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 65px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 20px; gap: 16px; }
+
+      .hero { padding: 48px 20px 44px; }
+      .hero h1 { font-size: 32px; }
+
+      .stats-strip { flex-wrap: wrap; }
+      .stat-item { min-width: 50%; border-right: none; border-bottom: 1px solid var(--border); }
+
+      .section { padding: 48px 20px; }
+      .avantages-grid { grid-template-columns: 1fr; }
+      .criteres-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 24px 20px; }
+
+      footer { flex-direction: column; align-items: flex-start; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon"><div class="logo-dot"></div></div>
+    <span class="logo-text">ASFORD <em>Talent Hub</em></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="parcourir-experts.html">Parcourir les experts</a></li>
+    <li><a href="comment-ca-marche.html">Comment ça marche</a></li>
+    <li><a href="devenir-expert.html" class="active">Devenir expert</a></li>
+    <li><a href="publier-mission.html">Publier une mission</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#" class="nav-login">Se connecter</a>
+    <a href="publier-mission.html" class="btn btn-indigo">Publier une mission</a>
+  </div>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-deco-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+      Programme Experts ASFORD
+    </div>
+    <h1>Valorisez votre expertise,<br>développez vos revenus</h1>
+    <p>Rejoignez le réseau des meilleurs experts tech d'Afrique de l'Ouest. Accédez à des missions qualifiées, fixez vos tarifs et construisez votre réputation professionnelle.</p>
+    <div class="hero-actions">
+      <a href="#inscription" class="btn btn-amber btn-lg">Créer mon profil expert →</a>
+      <a href="comment-ca-marche.html" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.6);">Voir comment ça marche</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-value">500<span>+</span></div>
+    <div class="stat-label">experts actifs</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value">850<span>+</span></div>
+    <div class="stat-label">missions complétées</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value">4,8<span>/5</span></div>
+    <div class="stat-label">satisfaction client</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value">120<span>+</span></div>
+    <div class="stat-label">entreprises partenaires</div>
+  </div>
+</div>
+
+<!-- AVANTAGES -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label">Pourquoi nous rejoindre</span>
+    <h2>Ce que vous gagnez en rejoignant le Hub</h2>
+    <p>Un écosystème conçu pour que les experts puissent se concentrer sur ce qu'ils font de mieux.</p>
+  </div>
+  <div class="avantages-grid">
+    <div class="avantage-card">
+      <div class="avantage-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="oklch(55% 0.13 75)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3>Fixez vos propres tarifs</h3>
+      <p>Vous êtes libre de définir vos taux journaliers ou forfaits selon votre expérience et la mission. Aucun plafond imposé.</p>
+    </div>
+    <div class="avantage-card">
+      <div class="avantage-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="oklch(55% 0.13 75)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </div>
+      <h3>Missions qualifiées</h3>
+      <p>Chaque mission publiée est vérifiée par notre équipe. Vous recevez uniquement des opportunités sérieuses et dans votre domaine.</p>
+    </div>
+    <div class="avantage-card">
+      <div class="avantage-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="oklch(55% 0.13 75)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+      </div>
+      <h3>Certification ASFORD</h3>
+      <p>Votre badge "Certifié ASFORD Academy" renforce votre crédibilité et vous distingue auprès des entreprises partenaires.</p>
+    </div>
+    <div class="avantage-card">
+      <div class="avantage-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="oklch(55% 0.13 75)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      </div>
+      <h3>Visibilité maximale</h3>
+      <p>Votre profil est référencé auprès de 120+ entreprises actives en Afrique de l'Ouest dans les secteurs tech, industrie et finance.</p>
+    </div>
+    <div class="avantage-card">
+      <div class="avantage-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="oklch(55% 0.13 75)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <h3>Réseau de pairs</h3>
+      <p>Accédez à une communauté d'experts partageant les mêmes défis. Formations continues, échanges et collaborations inter-experts.</p>
+    </div>
+    <div class="avantage-card">
+      <div class="avantage-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="oklch(55% 0.13 75)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h3>Paiements sécurisés</h3>
+      <p>Les paiements sont sécurisés et garantis avant le démarrage de chaque mission. Zéro risque d'impayé, zéro gestion administrative.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTAPES -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="section-label">Processus d'inscription</span>
+    <h2>Rejoindre le réseau en 4 étapes</h2>
+    <p>De la candidature à votre première mission, comptez en moyenne 5 jours ouvrés.</p>
+  </div>
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Créez votre profil</h3>
+        <p>Renseignez votre expérience, vos spécialités, vos certifications et fixez vos conditions. Le profil public sera visible par toutes les entreprises partenaires.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Vérification par notre équipe</h3>
+        <p>Notre équipe examine votre dossier sous 48h. Nous pouvons vous demander un entretien court (30 min) pour valider votre expertise sur les domaines déclarés.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Activation et certification</h3>
+        <p>Une fois validé, votre profil est activé et vous recevez le badge "Certifié ASFORD". Vous êtes immédiatement visible dans les résultats de recherche des entreprises.</p>
+      </div>
+    </div>
+    <div class="step-item" style="--last:1">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Recevez vos premières missions</h3>
+        <p>Les entreprises vous contactent directement ou vous postulez aux missions publiées. Vous acceptez celles qui vous correspondent et c'est parti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRITÈRES -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label">Critères d'éligibilité</span>
+    <h2>Qui peut devenir expert ASFORD ?</h2>
+    <p>Nous acceptons les profils seniors avec une expérience terrain démontrée.</p>
+  </div>
+  <div class="criteres-grid">
+    <div class="critere-item">
+      <div class="critere-check">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="oklch(40% 0.12 155)" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h4>Diplôme Bac+2 minimum</h4>
+        <p>Dans un domaine lié à votre spécialité déclarée (informatique, télécoms, génie électrique, etc.).</p>
+      </div>
+    </div>
+    <div class="critere-item">
+      <div class="critere-check">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="oklch(40% 0.12 155)" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h4>Minimum 2 ans d'expérience</h4>
+        <p>Dans votre domaine d'expertise, avec des réalisations concrètes et vérifiables.</p>
+      </div>
+    </div>
+    <div class="critere-item">
+      <div class="critere-check">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="oklch(40% 0.12 155)" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h4>Portfolio ou références clients</h4>
+        <p>Au moins un projet concret que vous pouvez présenter lors de l'entretien de validation.</p>
+      </div>
+    </div>
+    <div class="critere-item">
+      <div class="critere-check">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="oklch(40% 0.12 155)" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h4>Disponibilité réelle</h4>
+        <p>Au moins 1 jour par semaine disponible pour les missions. Précisez votre type de disponibilité dans le profil.</p>
+      </div>
+    </div>
+    <div class="critere-item">
+      <div class="critere-check">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="oklch(40% 0.12 155)" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h4>Maîtrise du français professionnel</h4>
+        <p>Capacité à rédiger des livrables professionnels et à communiquer avec des clients entreprise.</p>
+      </div>
+    </div>
+    <div class="critere-item">
+      <div class="critere-check">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="oklch(40% 0.12 155)" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h4>Engagement qualité</h4>
+        <p>Accepter les conditions générales incluant le respect des délais, la confidentialité et le code de déontologie ASFORD.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE D'INSCRIPTION -->
+<section class="section section-alt" id="inscription">
+  <div class="section-header">
+    <span class="section-label">Candidature</span>
+    <h2>Créez votre profil expert</h2>
+    <p>Remplissez ce formulaire pour démarrer votre candidature. Notre équipe vous contacte sous 48h.</p>
+  </div>
+  <div class="form-section">
+    <div class="form-card">
+      <h3>Informations personnelles</h3>
+      <p class="form-intro">Tous les champs marqués d'un astérisque sont obligatoires.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="prenom">Prénom <span>*</span></label>
+          <input type="text" id="prenom" placeholder="Aïcha">
+        </div>
+        <div class="form-group">
+          <label for="nom">Nom <span>*</span></label>
+          <input type="text" id="nom" placeholder="Diallo">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email professionnel <span>*</span></label>
+          <input type="email" id="email" placeholder="aicha@exemple.com">
+        </div>
+        <div class="form-group">
+          <label for="tel">Téléphone</label>
+          <input type="tel" id="tel" placeholder="+228 90 00 00 00">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ville">Ville <span>*</span></label>
+          <input type="text" id="ville" placeholder="Lomé">
+        </div>
+        <div class="form-group">
+          <label for="pays">Pays <span>*</span></label>
+          <select id="pays">
+            <option value="">Sélectionner...</option>
+            <option value="tg" selected>Togo</option>
+            <option value="bj">Bénin</option>
+            <option value="gh">Ghana</option>
+            <option value="ci">Côte d'Ivoire</option>
+            <option value="sn">Sénégal</option>
+            <option value="ng">Nigeria</option>
+            <option value="cm">Cameroun</option>
+            <option value="other">Autre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:8px;">
+        <label>Domaines d'expertise <span>*</span></label>
+        <div class="specialites-pills">
+          <input type="checkbox" id="s-ia" class="pill-check">
+          <label for="s-ia" class="pill-label">IA & Machine Learning</label>
+
+          <input type="checkbox" id="s-iot" class="pill-check">
+          <label for="s-iot" class="pill-label">IoT & Systèmes embarqués</label>
+
+          <input type="checkbox" id="s-reseau" class="pill-check">
+          <label for="s-reseau" class="pill-label">Réseaux & Sécurité</label>
+
+          <input type="checkbox" id="s-dev" class="pill-check">
+          <label for="s-dev" class="pill-label">Développement logiciel</label>
+
+          <input type="checkbox" id="s-data" class="pill-check">
+          <label for="s-data" class="pill-label">Data & Cloud</label>
+
+          <input type="checkbox" id="s-formation" class="pill-check">
+          <label for="s-formation" class="pill-label">Formation & Conseil</label>
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:20px;">
+        <div class="form-group">
+          <label for="experience">Années d'expérience <span>*</span></label>
+          <select id="experience">
+            <option value="">Sélectionner...</option>
+            <option value="2-4">2 à 4 ans</option>
+            <option value="5-9">5 à 9 ans</option>
+            <option value="10+">10 ans et plus</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="disponibilite">Disponibilité <span>*</span></label>
+          <select id="disponibilite">
+            <option value="">Sélectionner...</option>
+            <option value="plein">Temps plein</option>
+            <option value="partiel">Partiel (quelques jours/sem)</option>
+            <option value="weekend">Weekends uniquement</option>
+            <option value="ponctuel">Missions ponctuelles</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Présentation courte <span>*</span></label>
+        <textarea id="bio" placeholder="Décrivez votre parcours, vos expertises et ce qui vous distingue en 3-5 lignes..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="linkedin">Lien LinkedIn ou portfolio</label>
+        <input type="text" id="linkedin" placeholder="https://linkedin.com/in/votre-profil">
+      </div>
+
+      <div class="form-submit">
+        <button class="btn btn-amber btn-lg">Soumettre ma candidature →</button>
+        <p class="form-legal">En soumettant ce formulaire, vous acceptez nos <a href="#" style="color:inherit;">conditions générales</a> et notre <a href="#" style="color:inherit;">politique de confidentialité</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-bottom">
+  <h2>Vous avez des questions ?</h2>
+  <p>Notre équipe est disponible pour répondre à toutes vos questions sur le programme expert.</p>
+  <a href="comment-ca-marche.html" class="btn btn-outline">Voir le guide complet</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2024 ASFORD Talent Hub. Tous droits réservés.</span>
+  <div class="footer-links">
+    <a href="#">Confidentialité</a>
+    <a href="#">CGU</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

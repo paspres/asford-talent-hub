@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publier une mission | ASFORD Talent Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo-800: oklch(20% 0.07 262);
+      --indigo-700: oklch(22% 0.08 262);
+      --indigo-600: oklch(28% 0.1 262);
+      --indigo-500: oklch(35% 0.1 262);
+      --indigo-100: oklch(93% 0.03 262);
+      --amber: oklch(78% 0.15 75);
+      --amber-dark: oklch(70% 0.14 75);
+      --amber-text: oklch(18% 0.05 75);
+      --text-900: oklch(18% 0.03 262);
+      --text-700: oklch(30% 0.02 262);
+      --text-500: oklch(45% 0.02 262);
+      --text-400: oklch(55% 0.02 262);
+      --border: oklch(93% 0.01 262);
+      --border-dark: oklch(90% 0.01 262);
+      --bg: oklch(98% 0.008 85);
+      --heading: 'Plus Jakarta Sans', sans-serif;
+      --body: 'Inter', sans-serif;
+    }
+
+    body { font-family: var(--body); color: var(--text-900); background: var(--bg); line-height: 1; }
+
+    /* ---- NAV ---- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--indigo-600); display: flex; align-items: center; justify-content: center; }
+    .logo-dot { width: 12px; height: 12px; background: var(--amber); border-radius: 3px; }
+    .logo-text { font: 700 17px/1 var(--heading); color: var(--text-900); }
+    .logo-text em { font-style: normal; font-weight: 500; color: var(--text-500); }
+
+    .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+    .nav-links a { font: 500 14px var(--body); color: var(--text-700); text-decoration: none; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-login { font: 500 14px var(--body); color: var(--text-700); text-decoration: none; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: none; cursor: pointer; font-family: var(--heading); transition: filter 0.15s; }
+    .btn:hover { filter: brightness(0.93); }
+    .btn-indigo { padding: 11px 20px; border-radius: 8px; background: var(--indigo-600); color: #fff; font: 600 14px var(--heading); }
+
+    .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-burger span { display: block; height: 2px; width: 22px; background: var(--text-900); border-radius: 1px; }
+
+    /* ---- PAGE LAYOUT ---- */
+    .page-wrap {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ---- FORM CARD ---- */
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .form-card h1 {
+      font: 800 26px/1.2 var(--heading);
+      color: var(--text-900);
+      margin-bottom: 6px;
+    }
+
+    .form-card > p {
+      font: 400 14.5px/1.6 var(--body);
+      color: var(--text-500);
+      margin-bottom: 36px;
+    }
+
+    /* progress */
+    .progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 500 13px var(--body);
+      color: var(--text-400);
+    }
+
+    .progress-step.done .step-dot { background: var(--indigo-600); }
+    .progress-step.active .step-dot { background: var(--indigo-600); box-shadow: 0 0 0 3px oklch(88% 0.04 262); }
+    .progress-step.active { color: var(--indigo-600); font-weight: 600; }
+
+    .step-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-dark); flex-shrink: 0; }
+
+    .progress-line { flex: 1; height: 1px; background: var(--border-dark); }
+    .progress-line.done { background: var(--indigo-600); }
+
+    /* form fields */
+    .form-section { margin-bottom: 28px; }
+
+    .form-section:last-of-type { margin-bottom: 32px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    label {
+      display: block;
+      font: 600 13.5px var(--heading);
+      color: var(--text-700);
+      margin-bottom: 7px;
+    }
+
+    label em { font: 400 12px var(--body); color: var(--text-400); font-style: normal; margin-left: 4px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-dark);
+      border-radius: 9px;
+      font: 400 14px var(--body);
+      color: var(--text-900);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666880' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+      cursor: pointer;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 3px oklch(88% 0.04 262);
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--text-400); }
+
+    textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+
+    .char-count { font: 400 12px var(--body); color: var(--text-400); text-align: right; margin-top: 4px; }
+
+    /* radio / toggle group */
+    .radio-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border: 1px solid var(--border-dark);
+      border-radius: 9px;
+      cursor: pointer;
+      font: 500 13.5px var(--body);
+      color: var(--text-700);
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .radio-card input { display: none; }
+
+    .radio-card.selected {
+      border-color: var(--indigo-600);
+      background: oklch(96% 0.02 262);
+      color: var(--indigo-600);
+      font-weight: 600;
+    }
+
+    .radio-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--border-dark);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s;
+    }
+
+    .radio-card.selected .radio-dot {
+      border-color: var(--indigo-600);
+    }
+
+    .radio-card.selected .radio-dot::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--indigo-600);
+    }
+
+    /* budget range */
+    .budget-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .budget-sep { font: 500 13px var(--body); color: var(--text-400); text-align: center; }
+
+    .input-prefix {
+      position: relative;
+    }
+
+    .input-prefix span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font: 500 13px var(--body);
+      color: var(--text-400);
+      pointer-events: none;
+    }
+
+    .input-prefix input { padding-left: 58px; }
+
+    /* form submit */
+    .form-submit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-save { font: 500 13.5px var(--body); color: var(--text-500); cursor: pointer; text-decoration: underline; }
+
+    .btn-submit {
+      padding: 15px 32px;
+      border-radius: 9px;
+      background: var(--indigo-600);
+      color: #fff;
+      font: 700 15px var(--heading);
+      border: none;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .btn-submit:hover { filter: brightness(0.9); }
+
+    /* ---- SIDEBAR ---- */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+    .sidebar-card {
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .sidebar-title { font: 700 15px var(--heading); color: var(--text-900); margin-bottom: 16px; }
+
+    .how-step {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .how-step:last-child { margin-bottom: 0; }
+
+    .how-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--indigo-100);
+      color: var(--indigo-600);
+      font: 700 12px var(--heading);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .how-text h4 { font: 600 13.5px var(--heading); color: var(--text-900); margin-bottom: 3px; }
+    .how-text p  { font: 400 13px var(--body); color: var(--text-500); line-height: 1.55; }
+
+    .tip-box {
+      background: oklch(96% 0.02 262);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+    .tip-text { font: 400 13px/1.55 var(--body); color: var(--text-700); }
+    .tip-text strong { font-weight: 600; color: var(--indigo-600); }
+
+    /* ---- FOOTER ---- */
+    footer { padding: 28px 48px; border-top: 1px solid var(--border); background: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .footer-brand { font: 600 14px var(--heading); color: var(--text-900); }
+    .footer-copy { font: 400 13px var(--body); color: var(--text-400); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      nav { padding: 16px 20px; }
+      .nav-links, .nav-actions { display: none; }
+      .nav-burger { display: flex; }
+
+      .page-wrap { grid-template-columns: 1fr; padding: 24px 16px 60px; gap: 20px; }
+      .form-card { padding: 24px; }
+      .form-row { grid-template-columns: 1fr; gap: 16px; }
+      .sidebar { order: -1; }
+
+      footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><div class="logo-dot"></div></div>
+        <span class="logo-text">ASFORD <em>Talent Hub</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="parcourir-experts.html">Parcourir les experts</a></li>
+        <li><a href="comment-ca-marche.html">Comment ça marche</a></li>
+        <li><a href="devenir-expert.html">Devenir expert</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="nav-login">Se connecter</a>
+        <a href="publier-mission.html" class="btn btn-indigo">Publier une mission</a>
+      </div>
+      <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-wrap">
+
+      <!-- FORM -->
+      <div class="form-card">
+        <h1>Publiez votre mission</h1>
+        <p>Décrivez votre besoin en détail pour attirer les meilleurs experts certifiés ASFORD Academy.</p>
+
+        <!-- Progress -->
+        <div class="progress">
+          <div class="progress-step done"><div class="step-dot"></div>Votre mission</div>
+          <div class="progress-line done"></div>
+          <div class="progress-step active"><div class="step-dot"></div>Détails & budget</div>
+          <div class="progress-line"></div>
+          <div class="progress-step"><div class="step-dot"></div>Contact</div>
+        </div>
+
+        <form onsubmit="return false;">
+
+          <!-- Mission title -->
+          <div class="form-section">
+            <label for="title">Titre de la mission</label>
+            <input type="text" id="title" placeholder="Ex : Développement d'un chatbot IA pour le service client">
+          </div>
+
+          <!-- Category + sector -->
+          <div class="form-section form-row">
+            <div>
+              <label for="category">Catégorie</label>
+              <select id="category">
+                <option value="" disabled selected>Choisir une catégorie</option>
+                <option>Intelligence Artificielle</option>
+                <option>IoT & Systèmes embarqués</option>
+                <option>Réseaux & Cybersécurité</option>
+                <option>Formation & Coaching</option>
+                <option>Développement logiciel</option>
+                <option>Data & Cloud</option>
+              </select>
+            </div>
+            <div>
+              <label for="sector">Secteur de votre entreprise</label>
+              <select id="sector">
+                <option value="" disabled selected>Choisir un secteur</option>
+                <option>Banque & Finance</option>
+                <option>Télécommunications</option>
+                <option>Santé</option>
+                <option>Commerce & Distribution</option>
+                <option>Energie & Utilities</option>
+                <option>Agriculture</option>
+                <option>Logistique & Transport</option>
+                <option>Éducation</option>
+                <option>Industrie</option>
+                <option>Autre</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-section">
+            <label for="desc">Description détaillée <em>(min. 100 caractères)</em></label>
+            <textarea id="desc" placeholder="Décrivez le contexte, les objectifs, les livrables attendus et toute information utile pour les experts qui postuleront…" oninput="document.getElementById('char-count').textContent = this.value.length + ' caractères'"></textarea>
+            <div class="char-count"><span id="char-count">0</span> caractères</div>
+          </div>
+
+          <!-- Skills -->
+          <div class="form-section">
+            <label for="skills">Compétences requises <em>(séparées par des virgules)</em></label>
+            <input type="text" id="skills" placeholder="Ex : Python, Machine Learning, NLP, API REST">
+          </div>
+
+          <!-- Budget -->
+          <div class="form-section">
+            <label>Budget indicatif (FCFA)</label>
+            <div class="budget-grid">
+              <div class="input-prefix">
+                <span>Min</span>
+                <input type="text" placeholder="200 000">
+              </div>
+              <div class="budget-sep">—</div>
+              <div class="input-prefix">
+                <span>Max</span>
+                <input type="text" placeholder="600 000">
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline + location -->
+          <div class="form-section form-row">
+            <div>
+              <label for="timeline">Durée estimée</label>
+              <select id="timeline">
+                <option value="" disabled selected>Choisir une durée</option>
+                <option>Moins de 1 semaine</option>
+                <option>1 à 2 semaines</option>
+                <option>2 à 4 semaines</option>
+                <option>1 à 3 mois</option>
+                <option>Plus de 3 mois</option>
+              </select>
+            </div>
+            <div>
+              <label for="start">Démarrage souhaité</label>
+              <select id="start">
+                <option value="" disabled selected>Quand démarrer ?</option>
+                <option>Dès que possible</option>
+                <option>Dans les 2 semaines</option>
+                <option>Dans le mois</option>
+                <option>Date flexible</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Modalité -->
+          <div class="form-section">
+            <label>Modalité de travail</label>
+            <div class="radio-group">
+              <label class="radio-card selected" onclick="selectRadio(this)">
+                <input type="radio" name="mode" value="remote">
+                <div class="radio-dot"></div>
+                À distance
+              </label>
+              <label class="radio-card" onclick="selectRadio(this)">
+                <input type="radio" name="mode" value="onsite">
+                <div class="radio-dot"></div>
+                Présentiel
+              </label>
+              <label class="radio-card" onclick="selectRadio(this)">
+                <input type="radio" name="mode" value="hybrid">
+                <div class="radio-dot"></div>
+                Hybride
+              </label>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="form-section form-row">
+            <div>
+              <label for="company">Nom de votre entreprise</label>
+              <input type="text" id="company" placeholder="ASFORD, Sonatel, Ecobank…">
+            </div>
+            <div>
+              <label for="email">Email de contact</label>
+              <input type="email" id="email" placeholder="vous@entreprise.com">
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-submit">
+            <span class="form-save">Sauvegarder en brouillon</span>
+            <button type="submit" class="btn-submit">Publier ma mission →</button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+
+        <div class="sidebar-card">
+          <div class="sidebar-title">Comment ça marche</div>
+
+          <div class="how-step">
+            <div class="how-num">1</div>
+            <div class="how-text">
+              <h4>Publiez en 10 min</h4>
+              <p>Remplissez ce formulaire et votre mission est mise en ligne immédiatement.</p>
+            </div>
+          </div>
+
+          <div class="how-step">
+            <div class="how-num">2</div>
+            <div class="how-text">
+              <h4>Candidatures sous 48h</h4>
+              <p>Des experts certifiés ASFORD Academy voient votre mission et postulent.</p>
+            </div>
+          </div>
+
+          <div class="how-step">
+            <div class="how-num">3</div>
+            <div class="how-text">
+              <h4>Choisissez votre expert</h4>
+              <p>Consultez les profils, comparez les propositions et démarrez la mission.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <p class="tip-text"><strong>Conseil :</strong> Les missions avec une description détaillée reçoivent en moyenne 3× plus de candidatures qualifiées.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-title">Missions récentes</div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+
+            <div style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+              <div style="font:600 13px var(--heading);color:var(--text-900);margin-bottom:3px;">Audit sécurité infrastructure</div>
+              <div style="font:400 12px var(--body);color:var(--text-400);">Banque & Finance · Remote · Publié il y a 2h</div>
+            </div>
+
+            <div style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+              <div style="font:600 13px var(--heading);color:var(--text-900);margin-bottom:3px;">Formation IA pour les équipes RH</div>
+              <div style="font:400 12px var(--body);color:var(--text-400);">Éducation · Présentiel · Publié il y a 5h</div>
+            </div>
+
+            <div>
+              <div style="font:600 13px var(--heading);color:var(--text-900);margin-bottom:3px;">Déploiement solution IoT agricole</div>
+              <div style="font:400 12px var(--body);color:var(--text-400);">Agriculture · Hybride · Publié il y a 1j</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <span class="footer-brand">ASFORD Talent Hub</span>
+    <span class="footer-copy">© 2026 ASFORD Academy — Bridging African tech talent with the companies that need them.</span>
+  </footer>
+
+  <script>
+    function selectRadio(el) {
+      document.querySelectorAll('.radio-card').forEach(r => r.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+  </script>
+
+</body>
+</html>

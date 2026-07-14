@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASFORD Talent Hub — Le pont entre le talent tech africain et l'entreprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo-900: oklch(16% 0.06 262);
+      --indigo-800: oklch(20% 0.07 262);
+      --indigo-700: oklch(22% 0.08 262);
+      --indigo-600: oklch(28% 0.1 262);
+      --indigo-500: oklch(35% 0.1 262);
+      --indigo-100: oklch(93% 0.03 262);
+      --amber: oklch(78% 0.15 75);
+      --amber-dark: oklch(70% 0.15 70);
+      --amber-text: oklch(18% 0.05 75);
+      --text-900: oklch(18% 0.03 262);
+      --text-700: oklch(30% 0.02 262);
+      --text-500: oklch(45% 0.02 262);
+      --text-400: oklch(55% 0.02 262);
+      --border: oklch(93% 0.01 262);
+      --border-dark: oklch(90% 0.01 262);
+      --bg: oklch(98% 0.008 85);
+      --heading: 'Plus Jakarta Sans', sans-serif;
+      --body: 'Inter', sans-serif;
+    }
+
+    body { font-family: var(--body); color: var(--text-900); background: #fff; line-height: 1; }
+
+    /* ---- NAV ---- */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--indigo-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      background: var(--amber);
+      border-radius: 3px;
+    }
+
+    .logo-text {
+      font: 700 17px/1 var(--heading);
+      color: var(--text-900);
+    }
+
+    .logo-text em { font-style: normal; font-weight: 500; color: var(--text-500); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font: 500 14px var(--body);
+      color: var(--text-700);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text-900); }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+
+    .nav-login {
+      font: 500 14px var(--body);
+      color: var(--text-700);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--heading);
+      font-weight: 600;
+      transition: filter 0.15s;
+    }
+
+    .btn:hover { filter: brightness(0.93); }
+
+    .btn-indigo { padding: 11px 20px; border-radius: 8px; background: var(--indigo-600); color: #fff; font-size: 14px; }
+    .btn-amber  { padding: 15px 26px; border-radius: 9px; background: var(--amber); color: var(--amber-text); font-size: 15px; font-weight: 700; }
+    .btn-ghost  { padding: 15px 26px; border-radius: 9px; border: 1px solid oklch(45% 0.05 262); color: #fff; font-size: 15px; background: transparent; }
+    .btn-dark   { padding: 15px 26px; border-radius: 9px; background: var(--indigo-600); color: #fff; font-size: 15px; font-weight: 700; }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-burger span { display: block; height: 2px; width: 22px; background: var(--text-900); border-radius: 1px; }
+
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .nav-mobile a {
+      display: block;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      font: 600 15px var(--heading);
+      color: var(--text-900);
+      text-decoration: none;
+    }
+
+    .nav-mobile .btn-indigo { margin: 16px 24px 20px; display: block; text-align: center; }
+
+    .nav-mobile.open { display: flex; }
+
+    /* ---- HERO SPLIT ---- */
+    .hero {
+      display: flex;
+      min-height: 520px;
+      position: relative;
+    }
+
+    .hero-side {
+      flex: 1;
+      padding: 64px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-enterprise { background: var(--indigo-800); }
+    .hero-talent     { background: var(--amber); }
+
+    .hero-label {
+      font: 600 13px/1 var(--body);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-enterprise .hero-label { color: var(--amber); }
+    .hero-talent     .hero-label { color: oklch(30% 0.06 262); }
+
+    .hero-title {
+      font: 800 40px/1.15 var(--heading);
+      margin-bottom: 20px;
+      max-width: 460px;
+    }
+
+    .hero-enterprise .hero-title { color: #fff; }
+    .hero-talent     .hero-title { color: var(--amber-text); max-width: 440px; }
+
+    .hero-desc {
+      font: 400 16px/1.6 var(--body);
+      max-width: 420px;
+      margin-bottom: 32px;
+    }
+
+    .hero-enterprise .hero-desc { color: oklch(75% 0.02 262); }
+    .hero-talent     .hero-desc { color: oklch(30% 0.06 70); max-width: 400px; }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* decorative shapes */
+    .hero-enterprise::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 1px solid oklch(35% 0.1 262);
+      pointer-events: none;
+    }
+
+    .hero-divider {
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.15), transparent);
+      transform: translateX(-50%) skewX(-6deg);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ---- TRUST STRIP ---- */
+    .trust {
+      display: flex;
+      justify-content: space-around;
+      padding: 36px 48px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-item { text-align: center; }
+
+    .trust-number {
+      font: 800 30px/1 var(--heading);
+      color: var(--indigo-700);
+      margin-bottom: 6px;
+    }
+
+    .trust-label { font: 500 13px var(--body); color: var(--text-500); }
+
+    /* ---- CATEGORIES ---- */
+    .categories { padding: 56px 48px; }
+
+    .section-h2 { font: 700 24px var(--heading); color: var(--text-900); margin-bottom: 6px; }
+    .section-sub { font: 400 14.5px var(--body); color: var(--text-500); margin-bottom: 28px; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .cat-card {
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .cat-card:hover {
+      box-shadow: 0 4px 14px rgba(16,20,50,.08);
+      border-color: oklch(80% 0.02 262);
+    }
+
+    .cat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--indigo-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cat-icon svg { width: 18px; height: 18px; }
+
+    .cat-name { font: 700 15px var(--heading); color: var(--text-900); }
+    .cat-count { font: 400 13px var(--body); color: var(--text-500); }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 28px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand { font: 600 14px var(--heading); color: var(--text-900); }
+    .footer-copy  { font: 400 13px var(--body); color: var(--text-400); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      nav { padding: 16px 20px; }
+      .nav-links, .nav-actions { display: none; }
+      .nav-burger { display: flex; }
+
+      .hero { flex-direction: column; min-height: auto; }
+      .hero-side { padding: 44px 24px; }
+      .hero-title { font-size: 28px; max-width: 100%; }
+      .hero-talent .hero-title { max-width: 100%; }
+      .hero-divider { display: none; }
+
+      .trust { padding: 28px 20px; flex-wrap: wrap; gap: 20px; }
+      .trust-item { flex: 0 0 calc(50% - 10px); }
+
+      .categories { padding: 36px 20px; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+      footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .cat-grid { grid-template-columns: 1fr; }
+      .trust-item { flex: 0 0 100%; }
+      .hero-ctas { flex-direction: column; }
+      .btn-ghost, .btn-amber, .btn-dark { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><div class="logo-dot"></div></div>
+        <span class="logo-text">ASFORD <em>Talent Hub</em></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="parcourir-experts.html">Parcourir les experts</a></li>
+        <li><a href="comment-ca-marche.html">Comment ça marche</a></li>
+        <li><a href="devenir-expert.html">Devenir expert</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#" class="nav-login">Se connecter</a>
+        <a href="publier-mission.html" class="btn btn-indigo">Publier une mission</a>
+      </div>
+
+      <button
+        class="nav-burger"
+        aria-label="Menu"
+        onclick="document.querySelector('.nav-mobile').classList.toggle('open')"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="nav-mobile">
+      <a href="parcourir-experts.html">Parcourir les experts</a>
+      <a href="comment-ca-marche.html">Comment ça marche</a>
+      <a href="devenir-expert.html">Devenir expert</a>
+      <a href="#">Se connecter</a>
+      <a href="publier-mission.html" class="btn btn-indigo">Publier une mission</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SPLIT -->
+    <section class="hero">
+      <div class="hero-side hero-enterprise">
+        <span class="hero-label">Entreprises</span>
+        <h1 class="hero-title">Trouvez l'expert IA qu'il vous faut, formé par ASFORD Academy.</h1>
+        <p class="hero-desc">Des talents certifiés en IA, IoT, réseaux et data, prêts à rejoindre votre prochaine mission — en quelques jours, pas en mois.</p>
+        <div class="hero-ctas">
+          <a href="parcourir-experts.html" class="btn btn-amber">Trouver un expert →</a>
+          <a href="#categories" class="btn btn-ghost">Voir les catégories</a>
+        </div>
+      </div>
+
+      <div class="hero-divider"></div>
+
+      <div class="hero-side hero-talent">
+        <span class="hero-label">Talents</span>
+        <h1 class="hero-title">Proposez vos compétences aux entreprises qui recrutent.</h1>
+        <p class="hero-desc">Diplômé·e ou expert·e certifié·e ASFORD Academy : créez votre profil et recevez des missions ciblées.</p>
+        <div class="hero-ctas">
+          <a href="devenir-expert.html" class="btn btn-dark">Devenir talent →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust">
+      <div class="trust-item">
+        <div class="trust-number">500+</div>
+        <div class="trust-label">Experts certifiés</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-number">120+</div>
+        <div class="trust-label">Entreprises accompagnées</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-number">850+</div>
+        <div class="trust-label">Missions réalisées</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-number">4,8/5</div>
+        <div class="trust-label">Note moyenne</div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories" id="categories">
+      <h2 class="section-h2">Catégories vedettes</h2>
+      <p class="section-sub">Explorez les expertises les plus demandées par nos entreprises partenaires.</p>
+
+      <div class="cat-grid">
+
+        <a href="parcourir-experts.html" class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="7" stroke="oklch(28% 0.1 262)" stroke-width="2"/>
+              <circle cx="9" cy="9" r="3" fill="oklch(28% 0.1 262)"/>
+            </svg>
+          </div>
+          <span class="cat-name">Intelligence Artificielle</span>
+          <span class="cat-count">142 experts</span>
+        </a>
+
+        <a href="parcourir-experts.html" class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 18 18" fill="none">
+              <path d="M9 2L16.5 15.5H1.5L9 2Z" stroke="oklch(28% 0.1 262)" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="cat-name">IoT & Systèmes embarqués</span>
+          <span class="cat-count">67 experts</span>
+        </a>
+
+        <a href="parcourir-experts.html" class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 18 18" fill="none">
+              <rect x="1" y="3" width="16" height="12" rx="2" stroke="oklch(28% 0.1 262)" stroke-width="2"/>
+              <path d="M5 9H13" stroke="oklch(28% 0.1 262)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="cat-name">Réseaux & Cybersécurité</span>
+          <span class="cat-count">54 experts</span>
+        </a>
+
+        <a href="parcourir-experts.html" class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 18 18" fill="none">
+              <rect x="1" y="5" width="16" height="10" rx="4" stroke="oklch(28% 0.1 262)" stroke-width="2"/>
+              <path d="M6 5V3M12 5V3" stroke="oklch(28% 0.1 262)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="cat-name">Formation & Coaching</span>
+          <span class="cat-count">98 experts</span>
+        </a>
+
+        <a href="parcourir-experts.html" class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 18 18" fill="none">
+              <rect x="1" y="1" width="16" height="16" rx="4" stroke="oklch(28% 0.1 262)" stroke-width="2"/>
+              <path d="M5.5 9.5l2.5 2.5L13 6" stroke="oklch(28% 0.1 262)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="cat-name">Développement logiciel</span>
+          <span class="cat-count">176 experts</span>
+        </a>
+
+        <a href="parcourir-experts.html" class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 18 18" fill="none">
+              <ellipse cx="9" cy="9" rx="8" ry="5" stroke="oklch(28% 0.1 262)" stroke-width="2"/>
+              <path d="M1 9c0 2.8 3.6 5 8 5s8-2.2 8-5" stroke="oklch(28% 0.1 262)" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="cat-name">Data & Cloud</span>
+          <span class="cat-count">89 experts</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="footer-brand">ASFORD Talent Hub</span>
+    <span class="footer-copy">© 2026 ASFORD Academy — Bridging African tech talent with the companies that need them.</span>
+  </footer>
+
+</body>
+</html>
