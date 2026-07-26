@@ -1,168 +1,182 @@
-# Test Coverage Analysis — ASFORD Talent Hub
+# Analyse de la couverture de tests — ASFORD Talent Hub
 
-## 1. Baseline: current coverage is 0%
+## 1. État des lieux : couverture de 0 %
 
-| Metric | Value |
+| Indicateur | Valeur |
 | --- | --- |
-| Tracked files | 6 (all `.html`) |
-| Total lines | 3,747 |
-| Test files | 0 |
-| Test runner / `package.json` | none |
-| CI configuration | none |
-| Linting / formatting config | none |
+| Fichiers versionnés | 6 (tous en `.html`) |
+| Lignes au total | 3 747 |
+| Fichiers de test | 0 |
+| Lanceur de tests / `package.json` | aucun |
+| Configuration d'intégration continue | aucune |
+| Configuration de lint / formatage | aucune |
 
-The project is six standalone static pages with all CSS and JS inlined. There
-is no build step, no dependency manifest, and no automated check of any kind.
-Every regression is currently caught only by manual browsing.
+Le projet se compose de six pages statiques autonomes, dont tout le CSS et le JS
+sont intégrés en ligne. Il n'y a ni étape de build, ni manifeste de dépendances,
+ni vérification automatisée d'aucune sorte. Toute régression n'est aujourd'hui
+détectée qu'en naviguant manuellement sur le site.
 
-## 2. What there is to test
+## 2. Ce qu'il y a à tester
 
-Although the codebase is small, it is not behaviour-free. The testable surface:
+Bien que le code soit peu volumineux, il n'est pas dépourvu de comportement.
+La surface testable :
 
-**JavaScript (~20 lines, 3 inline `<script>` blocks + 6 inline handler attributes)**
+**JavaScript (~20 lignes, 3 blocs `<script>` en ligne + 6 attributs de gestion d'événements)**
 
-| Behaviour | Location |
+| Comportement | Emplacement |
 | --- | --- |
-| `switchTab(tab, btn)` — tab panel switching | `comment-ca-marche.html:414` |
-| `toggleFaq(el)` — FAQ accordion | `comment-ca-marche.html:589` |
-| `selectRadio(el)` — work-mode radio cards | `publier-mission.html:482` |
-| Character counter on description | `publier-mission.html:427` |
-| Mobile nav toggle (`.nav-mobile`) | `index.html:356` |
-| Mobile nav toggle (`#burger`/`#navLinks`) | `devenir-expert.html:781` |
+| `switchTab(tab, btn)` — bascule entre onglets | `comment-ca-marche.html:414` |
+| `toggleFaq(el)` — accordéon de la FAQ | `comment-ca-marche.html:589` |
+| `selectRadio(el)` — cartes radio du mode de travail | `publier-mission.html:482` |
+| Compteur de caractères de la description | `publier-mission.html:427` |
+| Bascule du menu mobile (`.nav-mobile`) | `index.html:356` |
+| Bascule du menu mobile (`#burger`/`#navLinks`) | `devenir-expert.html:781` |
 
-**Structural surface**: 6 pages × shared nav/footer, 6 internal link targets,
-a 14-field mission form, responsive breakpoints at mobile widths.
+**Surface structurelle** : 6 pages partageant navigation et pied de page,
+6 cibles de liens internes, un formulaire de mission à 14 champs, et des points
+de rupture responsive en largeur mobile.
 
-## 3. Bugs found while performing this analysis
+## 3. Anomalies relevées pendant l'analyse
 
-These were confirmed by driving the pages in headless Chromium. They are listed
-here because they are direct evidence of where coverage is missing — each one is
-cheap to catch with a test and currently reaches production unnoticed.
+Les points suivants ont été confirmés en pilotant les pages dans Chromium sans
+interface graphique. Ils figurent ici parce qu'ils constituent la preuve directe
+des manques de couverture : chacun serait détecté à peu de frais par un test, et
+passe aujourd'hui inaperçu jusqu'en production.
 
-### 3.1 Mobile navigation is completely dead on 4 of 6 pages (high severity)
+### 3.1 La navigation mobile est totalement inopérante sur 4 pages sur 6 (sévérité élevée)
 
-At mobile widths every page hides `.nav-links` / `.nav-actions` and shows
-`.nav-burger` (`display: flex`). But only two pages wire the button up:
+En largeur mobile, chaque page masque `.nav-links` / `.nav-actions` et affiche
+`.nav-burger` (`display: flex`). Mais seules deux pages branchent réellement le
+bouton :
 
-Measured at 390×844, counting visible nav links before → after clicking the burger:
+Mesures effectuées en 390×844, en comptant les liens de navigation visibles
+avant → après un clic sur le bouton burger :
 
 ```
-index.html               burger=shown   1 -> 6   works (.nav-mobile toggle)
-devenir-expert.html      burger=shown   2 -> 6   works (#burger/#navLinks)
-comment-ca-marche.html   burger=shown   1 -> 1   DEAD
-parcourir-experts.html   burger=shown   1 -> 1   DEAD
-profil-expert.html       burger=shown   2 -> 2   DEAD
-publier-mission.html     burger=shown   1 -> 1   DEAD
+index.html               burger=affiché   1 -> 6   fonctionne (bascule .nav-mobile)
+devenir-expert.html      burger=affiché   2 -> 6   fonctionne (#burger/#navLinks)
+comment-ca-marche.html   burger=affiché   1 -> 1   INOPÉRANT
+parcourir-experts.html   burger=affiché   1 -> 1   INOPÉRANT
+profil-expert.html       burger=affiché   2 -> 2   INOPÉRANT
+publier-mission.html     burger=affiché   1 -> 1   INOPÉRANT
 ```
 
-On those four pages the burger renders, is clickable, and does nothing — there is
-no handler and no mobile menu element to toggle. Mobile users cannot navigate
-away from the page. Note also that the two working pages use two *different*
-implementations, which is what allowed the other four to be missed.
+Sur ces quatre pages, le bouton s'affiche, se laisse cliquer et ne produit
+aucun effet : il n'y a ni gestionnaire d'événement, ni menu mobile à faire
+apparaître. Les visiteurs sur mobile ne peuvent pas quitter la page. À noter
+également : les deux pages fonctionnelles reposent sur *deux implémentations
+différentes*, ce qui explique que les quatre autres soient passées à travers.
 
-### 3.2 Character counter renders a duplicated suffix (low severity, user-visible)
+### 3.2 Le compteur de caractères affiche l'unité en double (sévérité faible, visible par l'utilisateur)
 
-`publier-mission.html:427-428`:
+`publier-mission.html:427-428` :
 
 ```html
 <textarea id="desc" oninput="document.getElementById('char-count').textContent = this.value.length + ' caractères'"></textarea>
 <div class="char-count"><span id="char-count">0</span> caractères</div>
 ```
 
-The handler writes the unit into the `<span>`, but the surrounding `<div>` already
-supplies it. Typing 5 characters renders:
+Le gestionnaire écrit l'unité dans le `<span>`, alors que le `<div>` qui
+l'entoure la fournit déjà. La saisie de 5 caractères produit :
 
 ```
 "5 caractères caractères"
 ```
 
-### 3.3 Keyboard users cannot operate two controls (medium severity)
+### 3.3 Deux contrôles sont inutilisables au clavier (sévérité moyenne)
 
-- FAQ triggers are `<div class="faq-q" onclick=...>` — `tagName=DIV`, no
-  `tabindex`, no `role`. Not focusable, not activatable by keyboard.
-- Work-mode radios are styled `<label>`s wrapping `.radio-card input
-  { display: none; }`. The input computes to `display: none`, so calling
-  `.focus()` on it does not make it the active element — the field is
-  unreachable by keyboard and invisible to assistive tech.
+- Les en-têtes de FAQ sont des `<div class="faq-q" onclick=...>` — `tagName=DIV`,
+  sans `tabindex` ni `role`. Ils ne peuvent être ni atteints ni activés au clavier.
+- Les boutons radio du mode de travail sont des `<label>` stylés qui enveloppent
+  un `.radio-card input { display: none; }`. Le champ étant calculé en
+  `display: none`, un appel à `.focus()` ne le rend pas actif : il est
+  inaccessible au clavier et invisible pour les technologies d'assistance.
 
-### 3.4 Missing form semantics
+### 3.4 Sémantique de formulaire incomplète
 
-`publier-mission.html` has **0** elements with `required`, and 9 `label[for=]`
-for 14 form controls. The form is `<form onsubmit="return false;">`, so nothing
-is validated or submitted. The tabs also carry no `role="tab"` / `aria-selected`
-(measured: 2 `.tab-btn`, 0 with either attribute).
+`publier-mission.html` ne comporte **aucun** attribut `required`, et seulement
+9 `label[for=]` pour 14 champs. Le formulaire étant déclaré
+`<form onsubmit="return false;">`, rien n'est ni validé ni soumis. Les onglets
+ne portent par ailleurs ni `role="tab"` ni `aria-selected` (mesuré : 2
+`.tab-btn`, 0 possédant l'un ou l'autre attribut).
 
-## 4. Proposed test areas, in priority order
+## 4. Axes d'amélioration proposés, par ordre de priorité
 
-### P1 — Cross-page structural invariants (highest ROI)
+### P1 — Invariants structurels inter-pages (meilleur rapport effort/bénéfice)
 
-A single parameterised test that loops over all six pages catches the entire
-class of bug in §3.1. Assertions:
+Un unique test paramétré parcourant les six pages couvre à lui seul toute la
+catégorie d'anomalies du §3.1. Assertions :
 
-- If `.nav-burger` is visible at mobile width, clicking it must increase the
-  number of visible nav links.
-- Every page exposes the same nav destinations and a footer.
-- No uncaught `pageerror` on load or on interacting with primary controls.
+- Si `.nav-burger` est visible en largeur mobile, un clic doit augmenter le
+  nombre de liens de navigation visibles.
+- Chaque page expose les mêmes destinations de navigation et un pied de page.
+- Aucune erreur `pageerror` au chargement ni lors de l'interaction avec les
+  contrôles principaux.
 
-This is roughly 30 lines of test code and would have caught a bug affecting
-two-thirds of the site.
+Cela représente une trentaine de lignes de test et aurait détecté une anomalie
+touchant les deux tiers du site.
 
-### P2 — Interactive JS behaviour
+### P2 — Comportements JavaScript interactifs
 
-Unit/DOM tests for the six behaviours in §2. Each is small and currently wholly
-untested:
+Tests unitaires / DOM pour les six comportements du §2, aujourd'hui tous
+dépourvus de couverture :
 
-- `switchTab` — correct panel *and* details panel become active; previous one
-  deactivates; guards against a missing `panel-*`/`details-*` target (it would
-  currently throw a `TypeError` on `null`).
-- `toggleFaq` — opens and closes; independent items don't interfere.
-- `selectRadio` — exactly one `.radio-card.selected` at all times, and the
-  underlying `input:checked` state matches the highlighted card.
-- Character counter — asserts the rendered string, which pins §3.2.
+- `switchTab` — le bon panneau *et* le bon panneau de détail deviennent actifs,
+  le précédent est désactivé ; se prémunir d'une cible `panel-*`/`details-*`
+  manquante (une `TypeError` sur `null` serait actuellement levée).
+- `toggleFaq` — ouverture et fermeture ; absence d'interférence entre éléments.
+- `selectRadio` — il existe toujours exactement une `.radio-card.selected`, et
+  l'état `input:checked` sous-jacent correspond bien à la carte mise en avant.
+- Compteur de caractères — vérifier la chaîne réellement affichée, ce qui
+  verrouille le §3.2.
 
-### P3 — Mission form validation
+### P3 — Validation du formulaire de mission
 
-This is as much a specification gap as a test gap: there is no validation to
-test yet. Decide the rules (required fields, budget min ≤ max, numeric budget,
-description length bounds), then write the tests alongside. Worth covering:
-empty submit, budget inversion, non-numeric budget, category/sector left on the
-disabled placeholder option.
+Il s'agit autant d'un manque de spécification que d'un manque de tests : il n'y
+a pas encore de validation à tester. Il faut d'abord arrêter les règles (champs
+obligatoires, budget min ≤ max, budget numérique, bornes de longueur de la
+description), puis écrire les tests en parallèle. À couvrir : soumission à vide,
+inversion des budgets, budget non numérique, catégorie/secteur laissés sur
+l'option de remplacement désactivée.
 
-### P4 — Link integrity
+### P4 — Intégrité des liens
 
-Assert every internal `href` resolves to a file that exists in the repo. Also
-flag the placeholder `href="#"` on "Se connecter", present on every page, so it
-is tracked rather than forgotten.
+Vérifier que chaque `href` interne pointe vers un fichier présent dans le dépôt.
+Signaler également le lien de remplacement `href="#"` sur « Se connecter »,
+présent sur toutes les pages, afin qu'il soit suivi plutôt qu'oublié.
 
-### P5 — Accessibility
+### P5 — Accessibilité
 
-An automated pass (e.g. `axe-core` via Playwright) on all six pages, plus
-explicit keyboard tests for §3.3: tab to each interactive control and activate
-it with Enter/Space. Also assert the tabs expose `role="tab"` + `aria-selected`
-and the burger exposes `aria-expanded`.
+Une passe automatisée (par exemple `axe-core` via Playwright) sur les six pages,
+complétée par des tests clavier explicites pour le §3.3 : atteindre chaque
+contrôle interactif par tabulation et l'activer avec Entrée/Espace. Vérifier
+aussi que les onglets exposent `role="tab"` + `aria-selected`, et le bouton
+burger `aria-expanded`.
 
-### P6 — Responsive / visual regression
+### P6 — Régression responsive / visuelle
 
-Screenshot baselines at ~390px, ~768px and ~1280px for each page. Cheap for a
-static marketing site and effective at catching layout breakage in the inlined
-CSS.
+Captures de référence à environ 390 px, 768 px et 1280 px pour chaque page. Peu
+coûteux pour un site vitrine statique, et efficace pour détecter les ruptures de
+mise en page dans le CSS intégré.
 
-## 5. Suggested setup
+## 5. Outillage suggéré
 
-Minimal and proportionate to a static site:
+Minimal et proportionné à un site statique :
 
-- `package.json` + **Playwright Test** — covers P1, P4, P5, P6 directly, and can
-  cover P2/P3 by driving the real pages, avoiding a second framework and any
-  need to extract the inline JS.
-- A GitHub Actions workflow running the suite on pull requests. Chromium is
-  already available in this environment.
-- Optionally `html-validate` for markup linting and `axe-core` for P5.
+- `package.json` + **Playwright Test** — couvre directement P1, P4, P5 et P6, et
+  peut couvrir P2/P3 en pilotant les pages réelles, ce qui évite un second
+  framework et toute extraction du JS intégré.
+- Un workflow GitHub Actions exécutant la suite sur les pull requests. Chromium
+  est déjà disponible dans cet environnement.
+- Éventuellement `html-validate` pour le lint du balisage et `axe-core` pour P5.
 
-## 6. Recommended sequencing
+## 6. Enchaînement recommandé
 
-1. Fix §3.1 (dead mobile nav) — consolidate the two divergent nav
-   implementations into one shared pattern, then add the P1 test that locks it in.
-2. Add P1 + P4 (structural + link tests) — highest coverage per line of test code.
-3. Fix §3.2 and add the P2 behaviour tests.
-4. Define and implement form validation with P3 tests.
-5. Layer in P5 accessibility and P6 visual baselines.
+1. Corriger le §3.1 (navigation mobile inopérante) — unifier les deux
+   implémentations divergentes en un seul motif partagé, puis ajouter le test P1
+   qui le verrouille.
+2. Ajouter P1 + P4 (tests structurels et de liens) — meilleure couverture par
+   ligne de test écrite.
+3. Corriger le §3.2 et ajouter les tests de comportement P2.
+4. Définir et implémenter la validation du formulaire avec les tests P3.
+5. Ajouter enfin l'accessibilité P5 et les références visuelles P6.
